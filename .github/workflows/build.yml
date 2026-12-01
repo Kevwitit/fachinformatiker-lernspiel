@@ -39,13 +39,21 @@ jobs:
           channel: stable
           cache: true
       - run: flutter build web --release
-      - name: Web-Build in Branch netlify-web legen
-        if: github.event_name == 'push'
+      - name: Web-Build in Branch netlify-web legen (nur von main)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
-          cd build/web
+          set -e
+          D=$RUNNER_TEMP/netlify-web
+          mkdir -p $D/site
+          cp -r build/web/. $D/site/
+          cp -r netlify package.json package-lock.json $D/
+          # Netlify baut nichts mehr selbst: Seite liegt fertig in site/, Functions werden gebündelt
+          sed -e 's|publish = "build/web"|publish = "site"|' \
+              -e 's|command = ".*"|command = "echo Web-Build kommt fertig aus GitHub Actions"|' netlify.toml > $D/netlify.toml
+          cd $D
           git init -q -b netlify-web
           git add -A
-          git -c user.name=github-actions -c user.email=actions@github.com commit -qm "Web-Build ${GITHUB_SHA::7} (${GITHUB_REF_NAME})"
+          git -c user.name=github-actions -c user.email=actions@github.com commit -qm "Web-Build ${GITHUB_SHA::7}"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" netlify-web
 
   linux:
