@@ -6,6 +6,8 @@ import 'package:flutter/services.dart';
 
 import '../audio/sound.dart';
 import '../data/account.dart';
+import '../data/calc_questions.dart';
+import '../data/leaderboard.dart';
 import '../data/cosmetics.dart';
 import '../data/progress.dart';
 import '../data/question_bank.dart';
@@ -18,6 +20,8 @@ import 'account_screen.dart';
 import 'catalog_screen.dart';
 import 'flashcards_screen.dart';
 import 'game_screen.dart';
+import 'leaderboard_screen.dart';
+import 'readiness_screen.dart';
 import 'settings_screen.dart';
 import 'shop_screen.dart';
 
@@ -79,6 +83,17 @@ class _MenuScreenState extends State<MenuScreen>
     })
       ..start();
     HardwareKeyboard.instance.addHandler(_onKey);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _askNameOnStart());
+  }
+
+  /// Einmal pro Programmstart nach dem Namen fragen, solange noch keiner gesetzt ist.
+  static bool _askedName = false;
+
+  Future<void> _askNameOnStart() async {
+    if (_askedName || Leaderboard.instance.hasName || !mounted) return;
+    _askedName = true;
+    await askPlayerName(context, firstStart: true);
+    if (mounted) setState(() {});
   }
 
   @override
@@ -131,16 +146,26 @@ class _MenuScreenState extends State<MenuScreen>
   Future<void> _start() async {
     final pool = _pool;
     if (pool.length < 3) return;
+    await _run(
+      pool,
+      _modeKey,
+      _topics.isEmpty ? _mode.title : '${_mode.title} · ${_topics.length} Themen',
+    );
+  }
+
+  /// Rechentraining: jedes Mal neue Rechenaufgaben mit Zufallswerten.
+  Future<void> _startCalc() =>
+      _run(CalcGenerator().generate(60), 'rechnen', 'Rechentraining');
+
+  Future<void> _run(List<Question> pool, String modeKey, String label) async {
     _ticker.stop();
     await Navigator.of(context).push(PageRouteBuilder<void>(
       transitionDuration: const Duration(milliseconds: 350),
       pageBuilder: (_, __, ___) => GameScreen(
         pool: pool,
         progress: widget.progress,
-        modeKey: _modeKey,
-        modeLabel: _topics.isEmpty
-            ? _mode.title
-            : '${_mode.title} · ${_topics.length} Themen',
+        modeKey: modeKey,
+        modeLabel: label,
         tempo: _tempo,
       ),
       transitionsBuilder: (_, a, __, child) =>
@@ -163,6 +188,36 @@ class _MenuScreenState extends State<MenuScreen>
 
   Future<void> _openShop() =>
       _openPage((_) => ShopScreen(progress: widget.progress));
+
+  Future<void> _openLeaderboard() => _openPage((_) => const LeaderboardScreen());
+
+  Future<void> _openReadiness() async {
+    Sound.instance.play('click');
+    _ticker.stop();
+    final req = await Navigator.of(context).push(MaterialPageRoute<PracticeRequest>(
+        builder: (_) => ReadinessScreen(bank: widget.bank, progress: widget.progress)));
+    if (!mounted) return;
+    _last = Duration.zero;
+    _ticker.start();
+    setState(() {});
+    if (req == null) return;
+    if (req.calc) {
+      await _startCalc();
+      return;
+    }
+    setState(() {
+      _modeIndex = _modes.indexWhere((m) => m.exam == req.exam).clamp(0, _modes.length - 1);
+      _topics
+        ..clear()
+        ..addAll(req.topics);
+    });
+    await _start();
+  }
+
+  Future<void> _renamePlayer() async {
+    await askPlayerName(context);
+    if (mounted) setState(() {});
+  }
 
   Future<void> _openSettings() => _openPage(
       (_) => SettingsScreen(progress: widget.progress, bank: widget.bank));
@@ -256,6 +311,8 @@ class _MenuScreenState extends State<MenuScreen>
                       s),
                 ),
                 SizedBox(width: 8 * s),
+                _iconBtn(Icons.leaderboard, 'Rangliste (live)', _openLeaderboard, s),
+                SizedBox(width: 8 * s),
                 _iconBtn(Icons.settings, 'Einstellungen: Musik, Grafik, Fragen', _openSettings, s),
                 if (isDesktop) ...[
                   SizedBox(width: 8 * s),
@@ -330,6 +387,28 @@ class _MenuScreenState extends State<MenuScreen>
         SizedBox(height: 6 * s),
         Text('Renn durch das richtige Tor. Weich Zügen aus. Sammle Power-ups. Bestehe AP1 & AP2.',
             style: _t(17, s, c: Colors.white70, w: FontWeight.w500)),
+        SizedBox(height: 8 * s),
+        ValueListenableBuilder<int>(
+          valueListenable: Leaderboard.instance.changed,
+          builder: (_, __, ___) => InkWell(
+            onTap: _renamePlayer,
+            borderRadius: BorderRadius.circular(8 * s),
+            child: Padding(
+              padding: EdgeInsets.symmetric(vertical: 4 * s),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Icon(Icons.person, size: 18 * s, color: kAccent),
+                SizedBox(width: 6 * s),
+                Text(
+                    Leaderboard.instance.hasName
+                        ? 'Du spielst als ${Leaderboard.instance.name}'
+                        : 'Name für die Rangliste wählen',
+                    style: _t(14, s, c: kAccent)),
+                SizedBox(width: 6 * s),
+                Icon(Icons.edit, size: 14 * s, color: Colors.white38),
+              ]),
+            ),
+          ),
+        ),
         SizedBox(height: 24 * s),
         Row(children: [
           for (var i = 0; i < _modes.length; i++) ...[
@@ -373,24 +452,7 @@ class _MenuScreenState extends State<MenuScreen>
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             Row(mainAxisSize: MainAxisSize.min, children: [
-              Switch(
-                value: widget.bank.includeCards,
-                onChanged: (v) async {
-                  widget.bank.includeCards = v;
-                  _topics.clear();
-                  await widget.progress.setIncludeCards(v);
-                  setState(() {});
-                },
-              ),
-              SizedBox(width: 6 * s),
-              Tooltip(
-                message: 'Lernkarten aus den cwillam-Trackern (AGPL-3.0) als Fragen im Lauf',
-                child: Text('+ ${widget.bank.cardQuestions.length} Lernkarten im Lauf',
-                    style: _t(13, s, c: Colors.white70)),
-              ),
-            ]),
-            Row(mainAxisSize: MainAxisSize.min, children: [
-              Text('AP2-Richtung', style: _t(13, s, c: Colors.white70)),
+              Text('AP2-Richtung (Lernkarten)', style: _t(13, s, c: Colors.white70)),
               SizedBox(width: 8 * s),
               SegmentedButton<String>(
                 segments: [
@@ -451,6 +513,27 @@ class _MenuScreenState extends State<MenuScreen>
             icon: Icons.play_arrow_rounded,
             scale: s * 1.15,
             onPressed: pool.length >= 3 ? _start : () {},
+          ),
+          BigButton(
+            label: 'Rechentraining',
+            icon: Icons.calculate_rounded,
+            color: const Color(0xFFFFB74D),
+            scale: s,
+            onPressed: _startCalc,
+          ),
+          BigButton(
+            label: 'Prüfungsreife',
+            icon: Icons.insights_rounded,
+            color: kGood,
+            scale: s,
+            onPressed: _openReadiness,
+          ),
+          BigButton(
+            label: 'Rangliste',
+            icon: Icons.leaderboard_rounded,
+            color: const Color(0xFF80DEEA),
+            scale: s,
+            onPressed: _openLeaderboard,
           ),
           BigButton(
             label: 'Lernkarten',

@@ -127,8 +127,11 @@ class Progress {
 
   // ---------------------------------------------------------- Lernstatistik
 
-  (int, int) statOf(Question q) {
-    final s = _stats[q.id];
+  (int, int) statOf(Question q) => statById(q.id);
+
+  /// Statistik über den Schlüssel (z. B. 'calc:hosts' im Rechen-Modus).
+  (int, int) statById(String id) {
+    final s = _stats[id];
     return s == null ? (0, 0) : (s[0], s[1]);
   }
 
@@ -159,9 +162,11 @@ class Progress {
   // Im Abschlusstest gelernte Fragen
   late final Set<String> _learned = {...?_prefs.getStringList('learned_v1')};
 
-  bool isLearned(Question q) => _learned.contains(q.id);
+  /// Rechenaufgaben werden jedes Mal neu erzeugt und gelten nie als gelernt.
+  bool isLearned(Question q) => q.source != 'rechnen' && _learned.contains(q.id);
 
   Future<void> markLearned(Question q) async {
+    if (q.source == 'rechnen') return;
     if (_learned.add(q.id)) {
       await _prefs.setStringList('learned_v1', _learned.toList());
     }
@@ -341,9 +346,6 @@ class Progress {
   Future<void> setShowFps(bool v) => _prefs.setBool('show_fps', v);
 
   // ------------------------------------------------------------ Lernkarten
-
-  bool get includeCards => _prefs.getBool('cards_in_run') ?? true;
-  Future<void> setIncludeCards(bool v) => _prefs.setBool('cards_in_run', v);
 
   String get ap2Track => _prefs.getString('ap2_track') ?? 'beide';
   Future<void> setAp2Track(String v) => _prefs.setString('ap2_track', v);

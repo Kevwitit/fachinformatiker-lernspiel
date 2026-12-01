@@ -293,9 +293,9 @@
   "frage": "Was ermöglicht die höchste SSD-Geschwindigkeit?",
   "richtig": "NVMe über PCIe",
   "falsch": [
-   "SATA II",
-   "USB 2.0",
-   "IDE"
+   "SATA III über AHCI",
+   "USB 3.0 über UASP",
+   "eSATA über Kabel"
   ],
   "erklaerung": "NVMe nutzt PCIe-Lanes direkt und ist deutlich schneller als SATA."
  },
@@ -306,8 +306,8 @@
   "richtig": "Unterbrechungsfreie Stromversorgung",
   "falsch": [
    "Universelle Speicherverwaltung",
-   "Unicode-Systemversion",
-   "USB-Spannungsverteiler"
+   "Unabhängige Server-Verteilung",
+   "Unterstützte Spannungsversorgung"
   ],
   "erklaerung": "Eine USV überbrückt Stromausfälle und schützt vor Spannungsspitzen."
  },
@@ -329,9 +329,9 @@
   "frage": "Was macht RAID 0?",
   "richtig": "Striping ohne Redundanz",
   "falsch": [
-   "Spiegelung",
-   "Verteilte Parität",
-   "Backup in die Cloud"
+   "Spiegelung auf zwei Platten",
+   "Striping mit verteilter Parität",
+   "Spiegelung mit Hot-Spare"
   ],
   "erklaerung": "RAID 0 ist schnell, aber fällt eine Platte aus, sind alle Daten weg."
  },
@@ -365,9 +365,9 @@
   "frage": "Was ist UEFI?",
   "richtig": "Firmware zum Starten des PCs",
   "falsch": [
-   "Ein Betriebssystem",
-   "Ein Druckertreiber",
-   "Ein Virenscanner"
+   "Treiber für die Grafikkarte",
+   "Teil des Betriebssystemkerns",
+   "Speicher für das BIOS-Passwort"
   ],
   "erklaerung": "UEFI (Nachfolger des BIOS) initialisiert Hardware und startet den Bootloader."
  },
@@ -377,9 +377,9 @@
   "frage": "Was gibt die TDP einer CPU an?",
   "richtig": "Thermische Verlustleistung",
   "falsch": [
-   "Taktfrequenz",
-   "Anzahl der Kerne",
-   "Cachegröße"
+   "Maximale Taktfrequenz",
+   "Anzahl der Rechenkerne",
+   "Größe des L3-Caches"
   ],
   "erklaerung": "TDP (Thermal Design Power) bestimmt die nötige Kühlleistung in Watt."
  },
@@ -497,9 +497,9 @@
   "frage": "Was sind die drei klassischen Schutzziele?",
   "richtig": "Vertraulichkeit, Integrität, Verfügbarkeit",
   "falsch": [
-   "Geschwindigkeit, Preis, Qualität",
-   "Backup, Firewall, Virenschutz",
-   "Hardware, Software, Netzwerk"
+   "Authentizität, Integrität, Datenschutz",
+   "Vertraulichkeit, Sicherung, Kontrolle",
+   "Verfügbarkeit, Backup, Verschlüsselung"
   ],
   "erklaerung": "CIA-Triade: Confidentiality, Integrity, Availability."
  },
@@ -521,9 +521,9 @@
   "frage": "Was kennzeichnet symmetrische Verschlüsselung?",
   "richtig": "Ein gemeinsamer Schlüssel",
   "falsch": [
-   "Öffentlicher und privater Schlüssel",
-   "Gar kein Schlüssel",
-   "Nur Hashwerte"
+   "Öffentlicher + privater Schlüssel",
+   "Ein Schlüssel pro Empfänger",
+   "Schlüssel aus dem Hashwert"
   ],
   "erklaerung": "Sender und Empfänger nutzen denselben geheimen Schlüssel, z.B. AES."
  },
@@ -581,9 +581,9 @@
   "frage": "Was ist Zwei-Faktor-Authentifizierung?",
   "richtig": "Zwei verschiedene Faktoren",
   "falsch": [
-   "Zwei Passwörter",
-   "Passwort zweimal eingeben",
-   "Zwei Benutzerkonten"
+   "Zwei verschiedene Passwörter",
+   "Zwei Logins am selben Gerät",
+   "Passwort plus Benutzername"
   ],
   "erklaerung": "Kombination aus z.B. Wissen (Passwort) und Besitz (Handy/Token)."
  },
@@ -593,9 +593,9 @@
   "frage": "Was macht Ransomware?",
   "richtig": "Verschlüsselt Daten, fordert Lösegeld",
   "falsch": [
-   "Zeigt nur Werbung an",
-   "Beschleunigt den PC",
-   "Sichert Daten in der Cloud"
+   "Spioniert Passwörter aus, sendet sie",
+   "Verbreitet sich selbst über E-Mails",
+   "Blendet unerwünschte Werbung ein"
   ],
   "erklaerung": "Erpressungstrojaner. Schutz: Backups, Updates, Awareness."
  },
@@ -605,9 +605,9 @@
   "frage": "Was ist Phishing?",
   "richtig": "Täuschung zum Abgreifen von Daten",
   "falsch": [
-   "Ein Hardwaredefekt",
-   "Ein Backup-Verfahren",
-   "Eine Netzwerktopologie"
+   "Überlastung eines Servers durch Anfragen",
+   "Mitlesen von Daten im WLAN",
+   "Erraten von Passwörtern per Software"
   ],
   "erklaerung": "Gefälschte Mails/Seiten sollen Zugangsdaten entlocken."
  },
@@ -642,8 +642,8 @@
   "richtig": "Änderungen seit letzter Sicherung",
   "falsch": [
    "Änderungen seit letzter Vollsicherung",
-   "Immer alle Daten",
-   "Nur Systemdateien"
+   "Komplette Kopie aller Daten",
+   "Nur die geänderten Systemdateien"
   ],
   "erklaerung": "Inkrementell: seit letzter Sicherung jeder Art. Differentiell: seit letzter Vollsicherung."
  },
@@ -654,8 +654,8 @@
   "richtig": "Änderungen seit letzter Vollsicherung",
   "falsch": [
    "Änderungen seit letzter Sicherung",
-   "Immer alle Daten",
-   "Nur gelöschte Dateien"
+   "Komplette Kopie aller Daten",
+   "Nur gelöschte und neue Dateien"
   ],
   "erklaerung": "Wiederherstellung braucht nur Vollsicherung + letzte differentielle."
  },
@@ -665,9 +665,9 @@
   "frage": "Hauptaufgabe einer Firewall?",
   "richtig": "Datenverkehr nach Regeln filtern",
   "falsch": [
-   "Viren aus Dateien löschen",
-   "IP-Adressen vergeben",
-   "Daten komprimieren"
+   "Schadsoftware aus Dateien entfernen",
+   "IP-Adressen automatisch vergeben",
+   "Namen in IP-Adressen auflösen"
   ],
   "erklaerung": "Firewalls erlauben oder blockieren Verbindungen anhand von Regeln."
  },
@@ -678,8 +678,8 @@
   "richtig": "normal, hoch, sehr hoch",
   "falsch": [
    "niedrig, mittel, hoch",
-   "grün, gelb, rot",
-   "A, B, C"
+   "gering, normal, kritisch",
+   "normal, erhöht, kritisch"
   ],
   "erklaerung": "BSI IT-Grundschutz: normal, hoch, sehr hoch."
  },
@@ -689,9 +689,9 @@
   "frage": "Was ist ein VPN?",
   "richtig": "Verschlüsselter Tunnel",
   "falsch": [
-   "Ein schnelleres WLAN",
-   "Ein Virenscanner",
-   "Ein Dateiformat"
+   "Verstärktes WLAN-Signal",
+   "Schnelleres Mobilfunknetz",
+   "Verschlüsselte Festplatte"
   ],
   "erklaerung": "Virtual Private Network: sichere Verbindung über ein unsicheres Netz."
  },
@@ -701,9 +701,9 @@
   "frage": "Was schützt die DSGVO?",
   "richtig": "Personenbezogene Daten",
   "falsch": [
-   "Firmengeheimnisse",
-   "Urheberrechte",
-   "Hardware"
+   "Betriebs- und Geschäftsgeheimnisse",
+   "Urheberrechte an Software",
+   "Daten von Unternehmen"
   ],
   "erklaerung": "DSGVO regelt die Verarbeitung personenbezogener Daten natürlicher Personen."
  },
@@ -821,9 +821,9 @@
   "frage": "Was ist Skonto?",
   "richtig": "Nachlass bei schneller Zahlung",
   "falsch": [
-   "Mengenrabatt",
-   "Mahngebühr",
-   "Versandkosten"
+   "Rabatt bei großer Abnahmemenge",
+   "Gebühr bei verspäteter Zahlung",
+   "Nachlass für treue Stammkunden"
   ],
   "erklaerung": "Z.B. 2 % Skonto bei Zahlung innerhalb von 10 Tagen."
  },
@@ -833,9 +833,9 @@
   "frage": "Wozu dient eine Nutzwertanalyse?",
   "richtig": "Alternativen gewichtet vergleichen",
   "falsch": [
-   "Gewinn berechnen",
-   "Steuern ermitteln",
-   "Mitarbeiter bewerten"
+   "Gewinn einer Investition berechnen",
+   "Kosten pro Stück ermitteln",
+   "Mitarbeitende nach Leistung bewerten"
   ],
   "erklaerung": "Kriterien gewichten, Punkte vergeben, gewichtete Summe vergleichen."
  },
@@ -881,9 +881,9 @@
   "frage": "Was bedeutet TCO?",
   "richtig": "Gesamtkosten über Nutzungsdauer",
   "falsch": [
-   "Nur Anschaffungspreis",
-   "Technische Prüfung",
-   "Kostenloser Support"
+   "Anschaffungspreis ohne Folgekosten",
+   "Kosten der Wartung pro Jahr",
+   "Gesamtkosten nur im ersten Jahr"
   ],
   "erklaerung": "Total Cost of Ownership: Anschaffung + Betrieb + Wartung + Entsorgung."
  },
@@ -893,9 +893,9 @@
   "frage": "Was ist ein SLA?",
   "richtig": "Vereinbarte Dienstgüte",
   "falsch": [
-   "Software-Lizenz",
-   "Sicherheitslücke",
-   "Speicherart"
+   "Vereinbarte Lizenzmenge",
+   "Vertrag über Softwarekauf",
+   "Vereinbarter Kaufpreis"
   ],
   "erklaerung": "Service Level Agreement: z.B. Verfügbarkeit 99,9 %, Reaktionszeit 4 h."
  },
@@ -917,9 +917,9 @@
   "frage": "Was gilt beim Leasing?",
   "richtig": "Eigentum bleibt beim Leasinggeber",
   "falsch": [
-   "Gerät gehört sofort mir",
-   "Keine monatlichen Kosten",
-   "Nur für Privatkunden"
+   "Eigentum geht sofort an mich über",
+   "Eigentum geht nach der 1. Rate über",
+   "Eigentum liegt bei der Bank"
   ],
   "erklaerung": "Man nutzt das Gut gegen Raten, Eigentümer bleibt der Leasinggeber."
  },
@@ -953,9 +953,9 @@
   "frage": "Was ist typisch für ein Projekt?",
   "richtig": "Einmalig und zeitlich begrenzt",
   "falsch": [
-   "Dauerhafte Routine",
-   "Ohne Ziel",
-   "Ohne Budget"
+   "Dauerhaft und regelmäßig wiederholt",
+   "Ohne festes Ende und Budget",
+   "Immer von einer Person erledigt"
   ],
   "erklaerung": "DIN 69901: einmalig, Ziel, Zeit/Ressourcen begrenzt, eigene Organisation."
  },
@@ -1025,9 +1025,9 @@
   "frage": "Was zeigt ein Gantt-Diagramm?",
   "richtig": "Vorgänge als Balken über Zeit",
   "falsch": [
-   "Klassen und Attribute",
-   "Netzwerkgeräte",
-   "Datenbanktabellen"
+   "Abhängigkeiten als Netz von Knoten",
+   "Kosten pro Monat als Kurve",
+   "Aufgaben nach Priorität sortiert"
   ],
   "erklaerung": "Balkenplan: Dauer, Reihenfolge und Abhängigkeiten auf einer Zeitachse."
  },
@@ -1037,9 +1037,9 @@
   "frage": "Was ist ein Meilenstein?",
   "richtig": "Wichtiges Ereignis ohne Dauer",
   "falsch": [
-   "Längster Vorgang",
-   "Teuerster Vorgang",
-   "Ein Teammitglied"
+   "Längster Vorgang im Projekt",
+   "Vorgang mit dem meisten Puffer",
+   "Erster Vorgang des Projekts"
   ],
   "erklaerung": "Meilensteine markieren Prüfpunkte, z.B. Abnahme des Konzepts."
  },
@@ -1181,9 +1181,9 @@
   "frage": "Was bedeutet aktives Zuhören?",
   "richtig": "Nachfragen und zusammenfassen",
   "falsch": [
-   "Schnell unterbrechen",
-   "Nebenbei mailen",
-   "Nur nicken"
+   "Sofort Lösungsvorschläge machen",
+   "Nur zuhören, ohne nachzufragen",
+   "Eigene Erfahrungen schildern"
   ],
   "erklaerung": "Paraphrasieren und Rückfragen zeigen Verständnis und vermeiden Fehler."
  },
@@ -1205,9 +1205,9 @@
   "frage": "Wozu dient ein Ticketsystem?",
   "richtig": "Anfragen erfassen und verfolgen",
   "falsch": [
-   "Kinokarten verkaufen",
-   "Passwörter speichern",
-   "Viren scannen"
+   "Passwörter zentral speichern",
+   "Software automatisch verteilen",
+   "Arbeitszeiten erfassen"
   ],
   "erklaerung": "Tickets dokumentieren, priorisieren und machen Bearbeitung nachvollziehbar."
  },
@@ -1217,9 +1217,9 @@
   "frage": "Was ist ein Incident (ITIL)?",
   "richtig": "Ungeplante Störung eines Services",
   "falsch": [
-   "Geplante Wartung",
-   "Neue Funktion",
-   "Rechnung"
+   "Geplante Änderung an einem Service",
+   "Ursache mehrerer Störungen",
+   "Anfrage nach neuer Software"
   ],
   "erklaerung": "Ziel des Incident Managements: Service schnell wiederherstellen."
  },
@@ -1325,9 +1325,9 @@
   "frage": "Was liefert ein LEFT JOIN?",
   "richtig": "Alle Zeilen der linken Tabelle",
   "falsch": [
-   "Nur Treffer in beiden",
+   "Nur Zeilen mit Treffer in beiden",
    "Alle Zeilen der rechten Tabelle",
-   "Kartesisches Produkt"
+   "Jede Zeile mit jeder kombiniert"
   ],
   "erklaerung": "Fehlt rechts ein Treffer, werden die rechten Spalten mit NULL gefüllt."
  },
@@ -1373,9 +1373,9 @@
   "frage": "Welcher Befehl gehört zur DDL?",
   "richtig": "CREATE TABLE",
   "falsch": [
-   "SELECT",
-   "INSERT",
-   "UPDATE"
+   "SELECT * FROM",
+   "INSERT INTO",
+   "UPDATE ... SET"
   ],
   "erklaerung": "DDL: CREATE, ALTER, DROP. DML: SELECT, INSERT, UPDATE, DELETE."
  },
@@ -1434,8 +1434,8 @@
   "richtig": "Keine partiellen Abhängigkeiten",
   "falsch": [
    "Keine transitiven Abhängigkeiten",
-   "Atomare Werte",
-   "Keine Fremdschlüssel"
+   "Nur atomare Werte in Feldern",
+   "Keine doppelten Fremdschlüssel"
   ],
   "erklaerung": "Nichtschlüsselattribute hängen vom gesamten (zusammengesetzten) Schlüssel ab."
  },
@@ -1446,8 +1446,8 @@
   "richtig": "Keine transitiven Abhängigkeiten",
   "falsch": [
    "Keine partiellen Abhängigkeiten",
-   "Atomare Werte",
-   "Nur Zahlenwerte"
+   "Nur atomare Werte in Feldern",
+   "Jede Tabelle mit Fremdschlüssel"
   ],
   "erklaerung": "Nichtschlüsselattribute hängen nicht von anderen Nichtschlüsselattributen ab."
  },
@@ -1481,9 +1481,9 @@
   "frage": "Was zeigt ein Use-Case-Diagramm?",
   "richtig": "Akteure und Anwendungsfälle",
   "falsch": [
-   "Klassen und Methoden",
-   "Zeitlichen Nachrichtenfluss",
-   "Datenbanktabellen"
+   "Klassen mit Attributen",
+   "Nachrichten in Zeitfolge",
+   "Zustände und Übergänge"
   ],
   "erklaerung": "Wer (Akteur) kann was (Use Case) mit dem System tun?"
  },
@@ -1493,9 +1493,9 @@
   "frage": "Was zeigt ein Sequenzdiagramm?",
   "richtig": "Nachrichten in zeitlicher Folge",
   "falsch": [
-   "Klassenstruktur",
+   "Klassen und ihre Beziehungen",
    "Zustände eines Objekts",
-   "Hardwareaufbau"
+   "Akteure und Anwendungsfälle"
   ],
   "erklaerung": "Lebenslinien und Nachrichten zwischen Objekten von oben nach unten."
  },
@@ -1517,9 +1517,9 @@
   "frage": "Wie wird Vererbung in UML dargestellt?",
   "richtig": "Linie mit leerem Dreieck",
   "falsch": [
-   "Linie mit Raute",
-   "Gestrichelter Pfeil",
-   "Doppelte Linie"
+   "Linie mit leerer Raute",
+   "Gestrichelter offener Pfeil",
+   "Linie mit gefüllter Raute"
   ],
   "erklaerung": "Pfeil mit hohlem Dreieck zeigt von der Unterklasse zur Oberklasse."
  },
@@ -1553,9 +1553,9 @@
   "frage": "Was ist Kapselung?",
   "richtig": "Daten verbergen, Zugriff per Methoden",
   "falsch": [
-   "Klassen vererben",
-   "Code kopieren",
-   "Objekte löschen"
+   "Eigenschaften an Unterklassen weitergeben",
+   "Gleicher Aufruf, anderes Verhalten",
+   "Mehrere Methoden mit gleichem Namen"
   ],
   "erklaerung": "Attribute private, Zugriff über Getter/Setter mit Prüfung."
  },
@@ -1565,9 +1565,9 @@
   "frage": "Was ist Polymorphie?",
   "richtig": "Gleicher Aufruf, anderes Verhalten",
   "falsch": [
-   "Mehrere Konstruktoren zwingend",
-   "Nur eine Klasse",
-   "Daten verbergen"
+   "Gleicher Name, andere Parameter",
+   "Daten verbergen, Zugriff per Methoden",
+   "Eigenschaften von Oberklasse erben"
   ],
   "erklaerung": "z.B. tier.lautGeben() bellt beim Hund und miaut bei der Katze."
  },
@@ -1589,9 +1589,9 @@
   "frage": "Was ist Überladen (Overloading)?",
   "richtig": "Gleicher Name, andere Parameter",
   "falsch": [
-   "Unterklasse ersetzt Methode",
-   "Zu viele Objekte",
-   "Speicherüberlauf"
+   "Unterklasse ersetzt eine Methode",
+   "Methode ruft sich selbst auf",
+   "Klasse erbt von zwei Klassen"
   ],
   "erklaerung": "z.B. add(int, int) und add(double, double) in derselben Klasse."
  },
@@ -1625,9 +1625,9 @@
   "frage": "Was zeigt ein Zustandsdiagramm?",
   "richtig": "Zustände und Übergänge",
   "falsch": [
-   "Akteure",
-   "Datenbankschema",
-   "Netzwerkplan"
+   "Akteure und Anwendungsfälle",
+   "Klassen und Beziehungen",
+   "Nachrichten in Zeitfolge"
   ],
   "erklaerung": "z.B. Bestellung: offen → bezahlt → versendet."
  },
@@ -1637,9 +1637,9 @@
   "frage": "Was definiert ein Interface?",
   "richtig": "Methoden ohne Implementierung",
   "falsch": [
-   "Nur Attribute",
-   "Eine Datenbank",
-   "Eine Benutzeroberfläche"
+   "Attribute mit Startwerten",
+   "Methoden mit fertigem Code",
+   "Eine abstrakte Datenbank"
   ],
   "erklaerung": "Ein Vertrag: Implementierende Klassen müssen die Methoden umsetzen."
  },
@@ -1817,9 +1817,9 @@
   "frage": "Was ist ein Black-Box-Test?",
   "richtig": "Test ohne Kenntnis des Codes",
   "falsch": [
-   "Test mit Codeanalyse",
-   "Test im Dunkeln",
-   "Test nur der Hardware"
+   "Test mit Blick in den Quellcode",
+   "Test aller Pfade im Programm",
+   "Test nur durch die Entwickler"
   ],
   "erklaerung": "Getestet wird nur gegen die Spezifikation: Eingabe → erwartete Ausgabe."
  },
@@ -1853,9 +1853,9 @@
   "frage": "Was ist eine Äquivalenzklasse?",
   "richtig": "Eingaben mit gleichem Verhalten",
   "falsch": [
-   "Gleich lange Variablen",
-   "Klassen gleicher Größe",
-   "Doppelte Testfälle"
+   "Testfälle mit gleichem Ergebnis",
+   "Klassen mit gleichen Attributen",
+   "Eingaben an den Grenzwerten"
   ],
   "erklaerung": "Pro Klasse reicht ein Repräsentant, z.B. gültig / zu klein / zu groß."
  },
@@ -1865,9 +1865,9 @@
   "frage": "Wozu dient ein Regressionstest?",
   "richtig": "Alte Funktionen nach Änderung prüfen",
   "falsch": [
-   "Performance messen",
-   "Code formatieren",
-   "Kunden befragen"
+   "Antwortzeiten unter Last messen",
+   "Neue Funktionen einzeln testen",
+   "Benutzerfreundlichkeit bewerten"
   ],
   "erklaerung": "Stellt sicher, dass Änderungen nichts Bestehendes kaputt machen."
  },
@@ -1889,9 +1889,9 @@
   "frage": "Was ist der erste Schritt bei TDD?",
   "richtig": "Fehlschlagenden Test schreiben",
   "falsch": [
-   "Code schreiben",
-   "Deployen",
-   "Dokumentation schreiben"
+   "Funktionierenden Code zuerst schreiben",
+   "Vorhandenen Code refaktorisieren",
+   "Vollständigen Testplan dokumentieren"
   ],
   "erklaerung": "Red → Green → Refactor."
  },
@@ -1925,9 +1925,9 @@
   "frage": "Typische Länge eines Sprints?",
   "richtig": "1 bis 4 Wochen",
   "falsch": [
-   "1 Tag",
-   "3 bis 6 Monate",
-   "1 Jahr"
+   "1 bis 2 Tage",
+   "2 bis 3 Monate",
+   "6 bis 8 Monate"
   ],
   "erklaerung": "Feste Timebox. Häufig sind 2 Wochen."
  },
@@ -1961,9 +1961,9 @@
   "frage": "Nachteil des Wasserfallmodells?",
   "richtig": "Späte Änderungen sind teuer",
   "falsch": [
-   "Keine Dokumentation",
-   "Kein Plan",
-   "Zu viele Sprints"
+   "Zu wenig Dokumentation",
+   "Kunde ist ständig beteiligt",
+   "Kurze Iterationen sind teuer"
   ],
   "erklaerung": "Phasen laufen streng nacheinander. Fehler zeigen sich oft erst spät."
  },
@@ -2009,9 +2009,9 @@
   "frage": "Was ist ein VLAN?",
   "richtig": "Logisches Netz auf einem Switch",
   "falsch": [
-   "Ein sehr schnelles WLAN",
-   "Ein Virenscanner",
-   "Ein Kabeltyp"
+   "Funknetz mit eigener SSID",
+   "Verschlüsselter Tunnel ins LAN",
+   "Physisch getrenntes Kabelnetz"
   ],
   "erklaerung": "Trennt Netze logisch, ohne getrennte Hardware (IEEE 802.1Q)."
  },
@@ -2033,9 +2033,9 @@
   "frage": "Was macht NAT?",
   "richtig": "Übersetzt private in öffentliche IPs",
   "falsch": [
-   "Vergibt MAC-Adressen",
-   "Verschlüsselt WLAN",
-   "Löst Namen auf"
+   "Löst Namen in IP-Adressen auf",
+   "Vergibt IP-Adressen automatisch",
+   "Übersetzt IP- in MAC-Adressen"
   ],
   "erklaerung": "Viele interne Geräte teilen sich eine öffentliche IP-Adresse."
  },
@@ -2045,9 +2045,9 @@
   "frage": "Was ist eine DMZ?",
   "richtig": "Zone für öffentliche Server",
   "falsch": [
-   "Ein Datenbankmodell",
-   "Ein Kabelstandard",
-   "Ein Backup-Typ"
+   "Zone für interne Datenbanken",
+   "Netz nur für Gastgeräte",
+   "Zone für Backups im Keller"
   ],
   "erklaerung": "Puffer zwischen Internet und LAN, z.B. für Web- und Mailserver."
  },
@@ -2057,9 +2057,9 @@
   "frage": "Wo läuft ein Typ-1-Hypervisor?",
   "richtig": "Direkt auf der Hardware",
   "falsch": [
-   "In einem Webbrowser",
-   "Auf einem Gast-OS",
-   "Nur in der Cloud"
+   "Auf einem Host-Betriebssystem",
+   "In einer Container-Engine",
+   "Auf dem Gast-Betriebssystem"
   ],
   "erklaerung": "Bare Metal, z.B. ESXi oder Hyper-V Server. Typ 2 läuft auf einem Host-OS."
  },
@@ -2069,9 +2069,9 @@
   "frage": "Was teilen sich Container im Gegensatz zu VMs?",
   "richtig": "Den Kernel des Hosts",
   "falsch": [
-   "Die Festplatte physisch",
-   "Den Bildschirm",
-   "Gar nichts"
+   "Das Gast-Betriebssystem",
+   "Den virtuellen Prozessor",
+   "Die virtuelle Festplatte"
   ],
   "erklaerung": "Container sind daher leichter und starten schneller als VMs."
  },
@@ -2141,9 +2141,9 @@
   "frage": "Was bedeutet HTTP-Status 500?",
   "richtig": "Interner Serverfehler",
   "falsch": [
-   "Nicht gefunden",
-   "Weiterleitung",
-   "Erstellt"
+   "Seite nicht gefunden",
+   "Zugriff verweigert",
+   "Dauerhaft umgeleitet"
   ],
   "erklaerung": "5xx = Fehler auf dem Server, 4xx = Fehler in der Anfrage."
  },
@@ -2153,9 +2153,9 @@
   "frage": "Was ist JSON?",
   "richtig": "Textformat mit Schlüssel-Wert",
   "falsch": [
-   "Programmiersprache",
-   "Datenbanksystem",
-   "Bildformat"
+   "Programmiersprache für Web",
+   "Binäres Format für Bilder",
+   "Abfragesprache für Daten"
   ],
   "erklaerung": "JavaScript Object Notation, z.B. {\"name\": \"Max\"}."
  },
@@ -2165,9 +2165,9 @@
   "frage": "Was ist XSS?",
   "richtig": "Eingeschleuster Script-Code",
   "falsch": [
-   "Ein CSS-Framework",
-   "Ein Dateisystem",
-   "Ein Hardwarefehler"
+   "Eingeschleuster SQL-Befehl",
+   "Überlastung durch viele Anfragen",
+   "Abgefangene Cookies im WLAN"
   ],
   "erklaerung": "Cross-Site Scripting. Schutz: Ausgaben kodieren, Eingaben validieren."
  },
@@ -2177,9 +2177,9 @@
   "frage": "Wie speichert man Passwörter richtig?",
   "richtig": "Hash mit Salt (z.B. bcrypt)",
   "falsch": [
-   "Im Klartext",
-   "Base64-kodiert",
-   "MD5 ohne Salt"
+   "Mit AES verschlüsselt",
+   "Base64-kodiert in der DB",
+   "Als MD5-Hash ohne Salt"
   ],
   "erklaerung": "Langsame Hashfunktionen mit Salt erschweren Brute Force und Rainbow Tables."
  },
@@ -2189,9 +2189,9 @@
   "frage": "Was ist Base64?",
   "richtig": "Kodierung, keine Verschlüsselung",
   "falsch": [
-   "Sichere Verschlüsselung",
-   "Hashverfahren",
-   "Kompression"
+   "Sichere Verschlüsselung mit Schlüssel",
+   "Hashverfahren, nicht umkehrbar",
+   "Verlustfreie Kompression von Daten"
   ],
   "erklaerung": "Jeder kann Base64 ohne Schlüssel zurückwandeln."
  },
@@ -2213,9 +2213,9 @@
   "frage": "Was bestätigt ein X.509-Zertifikat?",
   "richtig": "Öffentlicher Schlüssel gehört zur Identität",
   "falsch": [
-   "Das Passwort ist stark",
-   "Der Server ist schnell",
-   "Die Daten sind gesichert"
+   "Server ist frei von jeder Schadsoftware",
+   "Verbindung ist schnell und stabil",
+   "Passwort des Nutzers ist sicher genug"
   ],
   "erklaerung": "Eine CA bestätigt per Signatur die Zuordnung Schlüssel ↔ Inhaber."
  },
@@ -2225,9 +2225,9 @@
   "frage": "Was ist das Least-Privilege-Prinzip?",
   "richtig": "Nur minimal nötige Rechte",
   "falsch": [
-   "Alle sind Admin",
-   "Keine Passwörter",
-   "Rechte nach Alter"
+   "Admin-Rechte für alle Mitarbeiter",
+   "Rechte nach Betriebszugehörigkeit",
+   "Gleiche Rechte für alle Gruppen"
   ],
   "erklaerung": "Jeder Nutzer/Dienst bekommt nur die Rechte, die er wirklich braucht."
  },
@@ -2237,9 +2237,9 @@
   "frage": "Wie lange dauert die Probezeit in der Ausbildung?",
   "richtig": "1 bis 4 Monate",
   "falsch": [
-   "2 Wochen",
-   "6 Monate",
-   "1 Jahr"
+   "2 bis 6 Wochen",
+   "6 bis 12 Monate",
+   "6 bis 9 Monate"
   ],
   "erklaerung": "§ 20 BBiG: mindestens 1, höchstens 4 Monate."
  },
@@ -2285,9 +2285,9 @@
   "frage": "Wer schließt einen Tarifvertrag?",
   "richtig": "Gewerkschaft und Arbeitgeber",
   "falsch": [
-   "Betriebsrat und Chef",
-   "Staat und IHK",
-   "Azubi und Ausbilder"
+   "Betriebsrat und Geschäftsführung",
+   "Arbeitgeber und IHK",
+   "Bundesagentur und Gewerkschaft"
   ],
   "erklaerung": "Tarifparteien: Gewerkschaften und Arbeitgeber(verbände)."
  },
@@ -2358,8 +2358,8 @@
   "richtig": "Angebot größer als Nachfrage",
   "falsch": [
    "Nachfrage größer als Angebot",
-   "Nur ein Anbieter",
-   "Feste Staatspreise"
+   "Angebot gleich Nachfrage",
+   "Wenige Anbieter, viele Käufer"
   ],
   "erklaerung": "Im Käufermarkt haben Kunden die Macht, Anbieter müssen um sie werben."
  },
@@ -2382,8 +2382,8 @@
   "richtig": "Beratende Stelle ohne Weisungsrecht",
   "falsch": [
    "Abteilung mit Weisungsrecht",
-   "Ein Projektteam",
-   "Die Geschäftsführung"
+   "Stelle mit zwei Vorgesetzten",
+   "Leitung eines Projektteams"
   ],
   "erklaerung": "Stäbe (z. B. Datenschutz, Recht) beraten die Leitung, entscheiden aber nicht."
  },
@@ -2393,9 +2393,9 @@
   "frage": "Nachteil der Matrixorganisation?",
   "richtig": "Kompetenzkonflikte zwischen Leitungen",
   "falsch": [
-   "Keine Spezialisierung",
    "Sehr lange Dienstwege",
-   "Nur ein Vorgesetzter"
+   "Keine Spezialisierung möglich",
+   "Überlastung der Geschäftsführung"
   ],
   "erklaerung": "Mitarbeitende haben zwei Vorgesetzte (Funktion + Produkt/Projekt)."
  },
@@ -2465,9 +2465,9 @@
   "frage": "Was regelt ein SLA typischerweise?",
   "richtig": "Verfügbarkeit und Reaktionszeiten",
   "falsch": [
-   "Gehälter der Mitarbeitenden",
-   "Die Firmenrechtsform",
-   "Die Steuerklasse"
+   "Kaufpreis und Zahlungsziel",
+   "Lizenzanzahl und Laufzeit",
+   "Gehälter des Support-Teams"
   ],
   "erklaerung": "Service Level Agreements legen messbare Servicequalität fest."
  },
@@ -2513,9 +2513,9 @@
   "frage": "Was ist Lieferungsverzug?",
   "richtig": "Verkäufer liefert schuldhaft zu spät",
   "falsch": [
-   "Käufer zahlt zu spät",
-   "Ware ist mangelhaft",
-   "Käufer nimmt nicht an"
+   "Käufer zahlt schuldhaft zu spät",
+   "Käufer nimmt die Ware nicht an",
+   "Verkäufer liefert mangelhafte Ware"
   ],
   "erklaerung": "Zahlungsverzug betrifft den Käufer, Annahmeverzug ebenfalls."
  },
@@ -2537,9 +2537,9 @@
   "frage": "Make-or-Buy fragt …",
   "richtig": "Selbst erstellen oder einkaufen?",
   "falsch": [
-   "Kaufen oder leasen?",
-   "Bar oder auf Rechnung?",
-   "Inland oder Ausland?"
+   "Kaufen oder lieber mieten?",
+   "Sofort oder später bezahlen?",
+   "Im Inland oder Ausland kaufen?"
   ],
   "erklaerung": "Entscheidung über Eigenfertigung oder Fremdbezug (z. B. Software)."
  },
@@ -2573,9 +2573,9 @@
   "frage": "Was ist bei der Nutzwertanalyse NICHT nötig?",
   "richtig": "Ein exakter Gewinn in Euro",
   "falsch": [
-   "Kriterien",
-   "Gewichtung",
-   "Punktbewertung"
+   "Gewichtete Kriterien",
+   "Punkte pro Kriterium",
+   "Mehrere Alternativen"
   ],
   "erklaerung": "Sie bewertet auch nicht-monetäre Kriterien über gewichtete Punkte."
  },
@@ -2585,9 +2585,9 @@
   "frage": "Phasenmodell des Wandels nach Lewin?",
   "richtig": "Auftauen – Verändern – Einfrieren",
   "falsch": [
-   "Planen – Tun – Prüfen",
-   "Storming – Norming",
-   "Analyse – Design – Test"
+   "Planen – Ausführen – Prüfen",
+   "Forming – Storming – Norming",
+   "Analyse – Entwurf – Umsetzung"
   ],
   "erklaerung": "Kurt Lewin: unfreeze, change, refreeze."
  },
@@ -2609,9 +2609,9 @@
   "frage": "Was ist ein Multiplikator bei Schulungen?",
   "richtig": "Geschulte Person, die Wissen weitergibt",
   "falsch": [
-   "Ein Rechenfaktor",
-   "Ein E-Learning-Tool",
-   "Der Prüfer"
+   "Faktor für die Kostenberechnung",
+   "Lernplattform für Online-Kurse",
+   "Externer Trainer mit Zertifikat"
   ],
   "erklaerung": "Key-User schulen später ihre Kolleginnen und Kollegen."
  },
@@ -2621,9 +2621,9 @@
   "frage": "Was ist Blended Learning?",
   "richtig": "Mix aus Präsenz und E-Learning",
   "falsch": [
-   "Nur Videos",
-   "Nur Präsenzunterricht",
-   "Lernen in Gruppen"
+   "Lernen nur mit Lernvideos",
+   "Unterricht im Klassenraum",
+   "Lernen in festen Gruppen"
   ],
   "erklaerung": "Kombination verschiedener Lernformen."
  },
@@ -2657,9 +2657,9 @@
   "frage": "Was bedeutet das CE-Zeichen?",
   "richtig": "Hersteller erklärt EU-Konformität",
   "falsch": [
-   "Geprüft vom TÜV",
-   "Besonders umweltfreundlich",
-   "Made in Europe"
+   "Gerät wurde vom TÜV geprüft",
+   "Gerät ist besonders sparsam",
+   "Gerät wurde in der EU gebaut"
   ],
   "erklaerung": "CE ist eine Herstellererklärung, kein Prüfsiegel."
  },
@@ -2669,9 +2669,9 @@
   "frage": "Alte Festplatten mit Kundendaten entsorgen. Richtig?",
   "richtig": "Zertifiziert vernichten lassen",
   "falsch": [
-   "In den Hausmüll",
-   "Einfach formatieren",
-   "Verkaufen"
+   "Schnellformatierung reicht",
+   "Im Elektroschrott entsorgen",
+   "Partitionen vorher löschen"
   ],
   "erklaerung": "DIN 66399 regelt Sicherheitsstufen der Datenträgervernichtung."
  },
@@ -2705,9 +2705,9 @@
   "frage": "Was gehört zur ergonomischen Bildschirmarbeit?",
   "richtig": "Oberkante Monitor auf Augenhöhe",
   "falsch": [
-   "Monitor vor dem Fenster",
-   "Blick nach oben",
-   "Spiegelnder Bildschirm"
+   "Monitor gegenüber dem Fenster",
+   "Oberkante deutlich über Augen",
+   "Glänzender Bildschirm"
   ],
   "erklaerung": "Leichter Blick nach unten entlastet Nacken und Augen."
  },
@@ -2717,9 +2717,9 @@
   "frage": "Welche Vorschrift regelt Bildschirmarbeitsplätze?",
   "richtig": "Arbeitsstättenverordnung",
   "falsch": [
-   "Strafgesetzbuch",
-   "Handelsgesetzbuch",
-   "Telekommunikationsgesetz"
+   "Betriebsverfassungsgesetz",
+   "Arbeitszeitgesetz",
+   "Bundesdatenschutzgesetz"
   ],
   "erklaerung": "Die ArbStättV enthält die Anforderungen an Bildschirmarbeit."
  },
@@ -2741,9 +2741,9 @@
   "frage": "Hilfsmittel für blinde Nutzer am PC?",
   "richtig": "Screenreader mit Braillezeile",
   "falsch": [
-   "Größerer Monitor",
-   "Ergonomische Maus",
-   "Headset"
+   "Größerer Monitor mit Lupe",
+   "Spracheingabe per Headset",
+   "Tastatur mit großen Tasten"
   ],
   "erklaerung": "Screenreader lesen Inhalte vor, die Braillezeile zeigt Blindenschrift."
  },
@@ -2801,9 +2801,9 @@
   "frage": "Was kann USB-C mit Power Delivery?",
   "richtig": "Laptop mit Strom versorgen",
   "falsch": [
-   "Nur Daten übertragen",
-   "Nur Bild übertragen",
-   "Nur 5 Watt liefern"
+   "Nur Daten mit 480 Mbit/s",
+   "Nur Bildsignal übertragen",
+   "Maximal 5 Watt Ladeleistung"
   ],
   "erklaerung": "USB-PD liefert je nach Version bis zu 100 W bzw. 240 W."
  },
@@ -2813,9 +2813,9 @@
   "frage": "Was beschreiben die TCO eines Druckers?",
   "richtig": "Gesamtkosten inkl. Toner und Wartung",
   "falsch": [
-   "Nur den Kaufpreis",
-   "Nur die Stromkosten",
-   "Die Druckgeschwindigkeit"
+   "Nur den Kaufpreis des Druckers",
+   "Nur die Stromkosten pro Jahr",
+   "Die Kosten pro gedruckter Seite"
   ],
   "erklaerung": "Folgekosten pro Seite übersteigen oft den Anschaffungspreis."
  },
@@ -2825,9 +2825,9 @@
   "frage": "Was ist ein Mehrkernprozessor?",
   "richtig": "Mehrere Rechenkerne in einer CPU",
   "falsch": [
-   "Mehrere CPUs im Rechenzentrum",
-   "Eine CPU mit viel RAM",
-   "Ein Grafikchip"
+   "Mehrere CPUs auf einem Mainboard",
+   "CPU mit integrierter Grafik",
+   "Mehrere Threads per Software"
   ],
   "erklaerung": "Mehrere Kerne bearbeiten Threads parallel."
  },
@@ -2873,9 +2873,9 @@
   "frage": "Was gibt die Bildwiederholrate an?",
   "richtig": "Bilder pro Sekunde in Hz",
   "falsch": [
-   "Pixel pro Zoll",
+   "Pixel pro Zoll (ppi)",
    "Farbtiefe in Bit",
-   "Helligkeit in cd/m²"
+   "Reaktionszeit in ms"
   ],
   "erklaerung": "60 Hz = 60 Bilder pro Sekunde."
  },
@@ -2945,9 +2945,9 @@
   "frage": "Welches IPv6-Verfahren ersetzt ARP?",
   "richtig": "NDP (Neighbor Discovery)",
   "falsch": [
-   "DHCPv6",
-   "ICMP-Echo",
-   "RARP"
+   "DHCPv6 (Adressvergabe)",
+   "ICMPv6-Echo (Ping)",
+   "SLAAC (Autokonfig)"
   ],
   "erklaerung": "NDP nutzt ICMPv6-Nachrichten."
  },
@@ -3017,9 +3017,9 @@
   "frage": "Welches Gerät arbeitet nur auf Schicht 1?",
   "richtig": "Hub/Repeater",
   "falsch": [
-   "Switch",
-   "Router",
-   "Firewall"
+   "Switch/Bridge",
+   "Router/Gateway",
+   "Firewall/Proxy"
   ],
   "erklaerung": "Ein Hub verteilt Signale an alle Ports ohne Adressauswertung."
  },
@@ -3065,9 +3065,9 @@
   "frage": "Wozu dient IEEE 802.1X?",
   "richtig": "Portbasierte Netzwerk-Zugangskontrolle",
   "falsch": [
-   "VLAN-Tagging",
-   "Strom über Ethernet",
-   "WLAN mit 6 GHz"
+   "VLAN-Tagging auf Trunk-Ports",
+   "Stromversorgung über Ethernet",
+   "Verschlüsselung im WLAN (WPA3)"
   ],
   "erklaerung": "Geräte müssen sich (z. B. via RADIUS) authentifizieren, bevor der Port freigeschaltet wird."
  },
@@ -3078,8 +3078,8 @@
   "richtig": "Site-to-Site-VPN",
   "falsch": [
    "End-to-Site-VPN",
-   "Proxy",
-   "VLAN"
+   "End-to-End-VPN",
+   "Remote-Access-VPN"
   ],
   "erklaerung": "End-to-Site (Client-to-Site) verbindet einzelne Geräte, z. B. im Homeoffice."
  },
@@ -3125,9 +3125,9 @@
   "frage": "Welcher Befehl zeigt unter Windows die IP-Konfiguration?",
   "richtig": "ipconfig /all",
   "falsch": [
+   "netstat -an",
    "ping -t",
-   "netstat -r",
-   "tracert"
+   "tracert -d"
   ],
   "erklaerung": "Unter Linux: ip a."
  },
@@ -3137,9 +3137,9 @@
   "frage": "Was zeigt tracert/traceroute?",
   "richtig": "Den Weg über alle Router (Hops)",
   "falsch": [
-   "Offene Ports",
-   "Die MAC-Adresse",
-   "Die DNS-Server"
+   "Alle offenen Ports am Ziel",
+   "MAC-Adressen im Netz",
+   "Antwortzeit nur zum Ziel"
   ],
   "erklaerung": "Jeder Hop wird mit seiner Antwortzeit angezeigt."
  },
@@ -3173,9 +3173,9 @@
   "frage": "Welches Kabel ist gegen Störungen am besten geschützt?",
   "richtig": "Lichtwellenleiter",
   "falsch": [
-   "UTP Cat 5e",
-   "Koaxialkabel",
-   "Flachbandkabel"
+   "Twisted Pair UTP",
+   "Koaxialkabel RG-6",
+   "Twisted Pair FTP"
   ],
   "erklaerung": "Glasfaser überträgt Licht und ist unempfindlich gegen elektromagnetische Störungen."
  },
@@ -3186,8 +3186,8 @@
   "richtig": "Netzwerkspeicher mit eigenem OS",
   "falsch": [
    "Speichernetz über Fibre Channel",
-   "Interne SSD",
-   "Ein Bandlaufwerk"
+   "Externe Festplatte per USB",
+   "Bandlaufwerk für Backups"
   ],
   "erklaerung": "NAS stellt Dateien per SMB/NFS im LAN bereit."
  },
@@ -3197,9 +3197,9 @@
   "frage": "Was ist ein SAN?",
   "richtig": "Eigenes Speichernetz auf Blockebene",
   "falsch": [
-   "Ein NAS mit WLAN",
-   "Ein USB-Stick",
-   "Ein Cloud-Ordner"
+   "Netzwerkspeicher mit Dateifreigaben",
+   "Speicher in der Cloud per Abo",
+   "Externe Platte mit Netzanschluss"
   ],
   "erklaerung": "Server sehen SAN-Speicher wie lokale Platten (z. B. iSCSI, Fibre Channel)."
  },
@@ -3245,9 +3245,9 @@
   "frage": "Wiederherstellung: Was braucht man beim differenziellen Backup?",
   "richtig": "Letztes Voll- + letztes Differenzbackup",
   "falsch": [
-   "Nur das letzte Backup",
-   "Alle Inkrementalbackups",
-   "Nur das Vollbackup"
+   "Letztes Diff- + alle Inkrementalbackups",
+   "Nur das letzte Differenzbackup",
+   "Alle Inkrementalbackups seit Beginn"
   ],
   "erklaerung": "Inkrementell: Vollbackup + alle Inkremente danach."
  },
@@ -3353,9 +3353,9 @@
   "frage": "Was ist ein Domain Controller?",
   "richtig": "Server, der das Active Directory verwaltet",
   "falsch": [
-   "Ein DNS-Router",
-   "Ein Mailserver",
-   "Ein Druckserver"
+   "Server, der IP-Adressen per DHCP vergibt",
+   "Server, der Namen per DNS auflöst",
+   "Server, der Windows-Updates verteilt"
   ],
   "erklaerung": "Er authentifiziert Benutzer und Computer in der Domäne."
  },
@@ -3365,9 +3365,9 @@
   "frage": "Wozu dienen Gruppenrichtlinien (GPOs)?",
   "richtig": "Einstellungen zentral verteilen",
   "falsch": [
-   "Benutzer löschen",
-   "Backups erstellen",
-   "IP-Adressen vergeben"
+   "Benutzerkonten zentral löschen",
+   "Backups zentral erstellen",
+   "IP-Adressen zentral vergeben"
   ],
   "erklaerung": "Z. B. Passwortregeln oder Laufwerkszuordnungen für viele PCs gleichzeitig."
  },
@@ -3377,9 +3377,9 @@
   "frage": "Was ist eine OU im Active Directory?",
   "richtig": "Organisationseinheit zum Gruppieren",
   "falsch": [
-   "Ein Benutzerkonto",
-   "Ein Servertyp",
-   "Ein Netzwerkprotokoll"
+   "Sicherheitsgruppe für Berechtigungen",
+   "Server mit spezieller Domänenrolle",
+   "Protokoll für die Anmeldung"
   ],
   "erklaerung": "OUs strukturieren Objekte, z. B. nach Abteilungen, und nehmen GPOs auf."
  },
@@ -3413,9 +3413,9 @@
   "frage": "Linux-Rechte 750. Was darf die Gruppe?",
   "richtig": "Lesen und Ausführen",
   "falsch": [
-   "Alles",
-   "Nur Lesen",
-   "Nichts"
+   "Lesen und Schreiben",
+   "Nur Ausführen",
+   "Lesen, Schreiben, Ausführen"
   ],
   "erklaerung": "7 = rwx (Besitzer), 5 = r-x (Gruppe), 0 = --- (Andere)."
  },
@@ -3437,9 +3437,9 @@
   "frage": "Vorteil von Virtualisierung?",
   "richtig": "Bessere Auslastung der Hardware",
   "falsch": [
-   "Kein Hypervisor nötig",
-   "Keine Lizenzen nötig",
-   "Immer schneller als Hardware"
+   "Höhere Leistung als ohne VM",
+   "Keine Lizenzen mehr nötig",
+   "Kein Ausfall bei Hardwaredefekt"
   ],
   "erklaerung": "Mehrere VMs teilen sich einen physischen Server."
  },
@@ -3485,9 +3485,9 @@
   "frage": "Was ist PaaS?",
   "richtig": "Plattform zum Entwickeln und Betreiben",
   "falsch": [
-   "Fertige Software im Browser",
-   "Nur virtuelle Hardware",
-   "Ein Rechenzentrum zur Miete"
+   "Fertige Software direkt im Browser",
+   "Gemietete virtuelle Server",
+   "Gemietete Rechenzentrumsfläche"
   ],
   "erklaerung": "Beispiel: Laufzeitumgebung inkl. Datenbank, ohne Serverpflege."
  },
@@ -3497,9 +3497,9 @@
   "frage": "Was ist bei US-Cloudanbietern datenschutzrechtlich wichtig?",
   "richtig": "Rechtsgrundlage für Drittlandtransfer",
   "falsch": [
-   "Die Farbe des Logos",
-   "Nur der Preis",
-   "Die Anzahl der Server"
+   "Rechenzentrum muss in den USA stehen",
+   "Vertrag nur auf Englisch gültig",
+   "Daten müssen unverschlüsselt sein"
   ],
   "erklaerung": "Z. B. EU-US Data Privacy Framework oder Standardvertragsklauseln."
  },
@@ -3509,8 +3509,8 @@
   "frage": "Wofür steht MDM?",
   "richtig": "Mobile Device Management",
   "falsch": [
-   "Multi Disk Mirror",
-   "Main Data Module",
+   "Multi Device Monitoring",
+   "Managed Data Migration",
    "Mail Delivery Manager"
   ],
   "erklaerung": "Zentrale Verwaltung und Absicherung von Smartphones und Tablets."
@@ -3533,9 +3533,9 @@
   "frage": "Maximales DSGVO-Bußgeld?",
   "richtig": "20 Mio. € oder 4 % des Jahresumsatzes",
   "falsch": [
-   "50.000 €",
-   "1 Mio. €",
-   "1 % des Gewinns"
+   "10 Mio. € oder 2 % des Jahresumsatzes",
+   "5 Mio. € oder 1 % des Jahresumsatzes",
+   "50 Mio. € oder 10 % des Gewinns"
   ],
   "erklaerung": "Es gilt jeweils der höhere Betrag."
  },
@@ -3557,9 +3557,9 @@
   "frage": "Was sind TOM?",
   "richtig": "Technische und organisatorische Maßnahmen",
   "falsch": [
-   "Teile eines Mainboards",
-   "Tarifordnungsmodelle",
-   "Testobjekte"
+   "Technische Organisationsmodelle für Server",
+   "Tarifordnung für Mitarbeitende im Betrieb",
+   "Teststufen ohne offene Mängel bei Abnahme"
   ],
   "erklaerung": "Z. B. Zutrittskontrolle, Verschlüsselung, Schulungen (Art. 32 DSGVO)."
  },
@@ -3581,9 +3581,9 @@
   "frage": "Was ist Pseudonymisierung?",
   "richtig": "Ersetzen von Namen durch Kennungen",
   "falsch": [
-   "Vollständiges Löschen",
-   "Verschlüsseln mit AES",
-   "Daten veröffentlichen"
+   "Unwiderrufliches Entfernen aller Bezüge",
+   "Verschlüsseln der Daten mit AES",
+   "Löschen der Daten nach Ablauf"
   ],
   "erklaerung": "Mit Zusatzwissen bleibt der Personenbezug herstellbar – anders als bei Anonymisierung."
  },
@@ -3605,9 +3605,9 @@
   "frage": "Was ist Privacy by Default?",
   "richtig": "Datenschutzfreundliche Voreinstellungen",
   "falsch": [
-   "Alles ist standardmäßig öffentlich",
-   "Datenschutz nur auf Anfrage",
-   "Kostenlose Software"
+   "Datenschutz nur auf Nachfrage",
+   "Daten standardmäßig öffentlich",
+   "Datenschutz ab Werk deaktiviert"
   ],
   "erklaerung": "Art. 25 DSGVO: Datenschutz durch Technik und Voreinstellungen."
  },
@@ -3653,9 +3653,9 @@
   "frage": "Wie arbeitet TLS?",
   "richtig": "Hybrid: asymmetrisch + symmetrisch",
   "falsch": [
-   "Nur symmetrisch",
-   "Nur asymmetrisch",
-   "Ganz ohne Schlüssel"
+   "Nur symmetrisch mit festem Key",
+   "Nur asymmetrisch für alle Daten",
+   "Nur Hashwerte, ohne Schlüssel"
   ],
   "erklaerung": "Asymmetrisch wird ein Sitzungsschlüssel ausgehandelt, dann schnell symmetrisch verschlüsselt."
  },
@@ -3677,9 +3677,9 @@
   "frage": "Was macht ein Salt beim Passwort-Hash?",
   "richtig": "Gleiche Passwörter ergeben andere Hashes",
   "falsch": [
-   "Verschlüsselt den Hash",
-   "Macht das Passwort kürzer",
-   "Ersetzt das Passwort"
+   "Verschlüsselt den Hash zusätzlich",
+   "Macht den Hash kürzer und schneller",
+   "Ersetzt das Passwort durch Zahlen"
   ],
   "erklaerung": "Schützt vor Rainbow-Tables."
  },
@@ -3785,9 +3785,9 @@
   "frage": "Was ist ein Passkey?",
   "richtig": "Anmeldung per Schlüsselpaar statt Passwort",
   "falsch": [
-   "Ein langes Passwort",
-   "Ein USB-Kabel",
-   "Ein WLAN-Schlüssel"
+   "Sehr langes, zufällig erzeugtes Passwort",
+   "Einmalcode per SMS auf das Handy",
+   "Gemeinsamer Schlüssel für das WLAN"
   ],
   "erklaerung": "FIDO2/WebAuthn: phishing-resistent, der private Schlüssel bleibt auf dem Gerät."
  },
@@ -3797,9 +3797,9 @@
   "frage": "Wichtigste Maßnahme gegen bekannte Sicherheitslücken?",
   "richtig": "Updates zeitnah einspielen",
   "falsch": [
-   "Bildschirmschoner",
-   "Größere Festplatte",
-   "Mehr Benutzerkonten"
+   "Virenscanner einmal im Monat",
+   "Passwörter jede Woche ändern",
+   "Firewall komplett schließen"
   ],
   "erklaerung": "Patchmanagement schließt bekannte Schwachstellen."
  },
@@ -3809,9 +3809,9 @@
   "frage": "Was ist ein IDS?",
   "richtig": "System, das Angriffe erkennt",
   "falsch": [
-   "System, das Strom sichert",
-   "Ein DNS-Server",
-   "Ein Speichertyp"
+   "System, das Strom absichert",
+   "System, das Daten sichert",
+   "System, das Updates verteilt"
   ],
   "erklaerung": "Intrusion Detection System; ein IPS verhindert zusätzlich aktiv."
  },
@@ -3821,9 +3821,9 @@
   "frage": "Was ist bei Scrum das Inkrement?",
   "richtig": "Nutzbares Ergebnis eines Sprints",
   "falsch": [
-   "Die Sprintdauer",
-   "Ein Meeting",
-   "Die Teamgröße"
+   "Liste aller offenen Aufgaben",
+   "Tägliches Abstimmungsmeeting",
+   "Rückblick am Ende des Sprints"
   ],
   "erklaerung": "Am Ende jedes Sprints entsteht ein potenziell auslieferbares Produktinkrement."
  },
@@ -3845,9 +3845,9 @@
   "frage": "Was ist der Gesamtpuffer im Netzplan?",
   "richtig": "Verschiebbare Zeit ohne Projektverzug",
   "falsch": [
-   "Die Dauer des Projekts",
-   "Zeit bis zum ersten Meilenstein",
-   "Der Urlaub im Team"
+   "Gesamtdauer des Projekts",
+   "Zeit bis zum nächsten Meilenstein",
+   "Zeit auf dem kritischen Pfad"
   ],
   "erklaerung": "Vorgänge auf dem kritischen Pfad haben Puffer 0."
  },
@@ -3869,9 +3869,9 @@
   "frage": "Erste Phase im klassischen Projekt?",
   "richtig": "Projektdefinition/Initiierung",
   "falsch": [
-   "Abnahme",
-   "Test",
-   "Rollout"
+   "Projektdurchführung",
+   "Projektabschluss/Abnahme",
+   "Projektcontrolling/Steuerung"
   ],
   "erklaerung": "Danach: Planung, Durchführung, Abschluss."
  },
@@ -3881,9 +3881,9 @@
   "frage": "Was enthält ein Abnahmeprotokoll?",
   "richtig": "Ergebnis der Abnahme und Mängel",
   "falsch": [
-   "Gehälter des Teams",
-   "Den Quellcode",
-   "Nur die Rechnung"
+   "Gehälter und Stunden des Teams",
+   "Quellcode und Dokumentation",
+   "Rechnung und Zahlungsziel"
   ],
   "erklaerung": "Mit Unterschrift beginnt meist die Gewährleistungsfrist."
  },
@@ -3905,9 +3905,9 @@
   "frage": "Alt- und Neusystem laufen eine Zeit gleichzeitig?",
   "richtig": "Parallelbetrieb",
   "falsch": [
-   "Big Bang",
-   "Direktumstellung",
-   "Abnahme"
+   "Big-Bang-Umstellung",
+   "Stichtagsumstellung",
+   "Schrittweise Umstellung"
   ],
   "erklaerung": "Sicher, aber doppelter Aufwand."
  },
@@ -3929,9 +3929,9 @@
   "frage": "Was ist ein Problem im Sinne von ITIL?",
   "richtig": "Ursache eines oder mehrerer Incidents",
   "falsch": [
-   "Eine Störung beim Nutzer",
-   "Eine Serviceanfrage",
-   "Ein Change"
+   "Störung beim Nutzer am Arbeitsplatz",
+   "Anfrage nach einem neuen Service",
+   "Geplante Änderung an der IT"
   ],
   "erklaerung": "Problem Management sucht die Grundursache, Incident Management stellt schnell wieder her."
  },
@@ -3941,9 +3941,9 @@
   "frage": "Nutzer bittet um neue Software-Lizenz. Tickettyp?",
   "richtig": "Service Request",
   "falsch": [
-   "Incident",
-   "Problem",
-   "Major Incident"
+   "Incident Request",
+   "Problem Ticket",
+   "Change Ticket"
   ],
   "erklaerung": "Eine Standardanfrage, keine Störung."
  },
@@ -3965,9 +3965,9 @@
   "frage": "Kunde ist verärgert. Beste Reaktion?",
   "richtig": "Ruhig zuhören und zusammenfassen",
   "falsch": [
-   "Sofort widersprechen",
-   "Auflegen",
-   "Fachbegriffe häufen"
+   "Sofort die Lösung erklären",
+   "An den Vorgesetzten verweisen",
+   "Auf die Fehler des Kunden zeigen"
   ],
   "erklaerung": "Aktives Zuhören und Ich-Botschaften deeskalieren."
  },
@@ -3977,9 +3977,9 @@
   "frage": "Was beschreibt eine Known Error Database?",
   "richtig": "Bekannte Fehler mit Workarounds",
   "falsch": [
-   "Alle Mitarbeitenden",
-   "Die Hardware-Inventur",
-   "Passwörter"
+   "Alle offenen Incidents des Tages",
+   "Inventar aller Hardware im Haus",
+   "Liste aller geplanten Changes"
   ],
   "erklaerung": "Hilft dem Service Desk, Incidents schneller zu lösen."
  },
@@ -3989,9 +3989,9 @@
   "frage": "Was ist eine offene Frage?",
   "richtig": "Wie äußert sich der Fehler genau?",
   "falsch": [
-   "Ist der PC an?",
-   "Haben Sie neu gestartet?",
-   "Ist das Kabel drin?"
+   "Haben Sie den PC neu gestartet?",
+   "Ist das Netzwerkkabel eingesteckt?",
+   "Tritt der Fehler auch bei Kollegen auf?"
   ],
   "erklaerung": "Offene Fragen (W-Fragen) liefern mehr Informationen als Ja/Nein-Fragen."
  },
@@ -4073,8 +4073,8 @@
   "frage": "Wozu dient ein Breakpoint?",
   "richtig": "Programm zum Debuggen anhalten",
   "falsch": [
-   "Programm beschleunigen",
-   "Code kompilieren",
+   "Programm schneller ausführen",
+   "Code vor dem Start kompilieren",
    "Fehler automatisch beheben"
   ],
   "erklaerung": "Am Haltepunkt kann man Variablen prüfen."
@@ -4085,9 +4085,9 @@
   "frage": "Was macht ein Interpreter?",
   "richtig": "Führt Code Zeile für Zeile aus",
   "falsch": [
-   "Erzeugt vorab eine EXE",
-   "Prüft nur Rechtschreibung",
-   "Verschlüsselt Code"
+   "Übersetzt Code vorab in eine EXE",
+   "Prüft Code nur auf Syntaxfehler",
+   "Packt Code in eine Bibliothek"
   ],
   "erklaerung": "Python ist ein typisches Beispiel."
  },
@@ -4121,9 +4121,9 @@
   "frage": "Wozu dient ein Branch in Git?",
   "richtig": "Parallele Entwicklung isoliert",
   "falsch": [
-   "Code löschen",
-   "Server starten",
-   "Datenbank sichern"
+   "Alte Versionen endgültig löschen",
+   "Code automatisch zusammenführen",
+   "Änderungen ohne Commit sichern"
   ],
   "erklaerung": "Feature-Branches werden später per Merge zusammengeführt."
  },
@@ -4133,9 +4133,9 @@
   "frage": "Was testet ein Unit-Test?",
   "richtig": "Eine einzelne Funktion/Komponente",
   "falsch": [
-   "Das ganze System",
-   "Die Benutzerfreundlichkeit",
-   "Die Hardware"
+   "Das ganze System mit allen Teilen",
+   "Das Zusammenspiel zweier Module",
+   "Die Bedienbarkeit für Nutzer"
   ],
   "erklaerung": "Integrationstests prüfen das Zusammenspiel mehrerer Komponenten."
  },
@@ -4157,9 +4157,9 @@
   "frage": "Was verbindet in einer EPK Ereignisse und Funktionen?",
   "richtig": "Kontrollfluss mit Konnektoren",
   "falsch": [
-   "Vererbung",
-   "Fremdschlüssel",
-   "Pakete"
+   "Datenfluss mit Pfeilen",
+   "Nachrichten mit Pfeilen",
+   "Vererbung mit Dreiecken"
   ],
   "erklaerung": "Konnektoren: UND, ODER, XOR. Ereignisse und Funktionen wechseln sich ab."
  },
@@ -4206,8 +4206,8 @@
   "richtig": "Eindeutige Kennung eines Datensatzes",
   "falsch": [
    "Verweis auf eine andere Tabelle",
-   "Ein Passwort",
-   "Ein Index für Sortierung"
+   "Index zum schnelleren Sortieren",
+   "Pflichtfeld ohne Duplikatprüfung"
   ],
   "erklaerung": "Er darf nicht leer und nicht doppelt sein."
  },
@@ -4217,9 +4217,9 @@
   "frage": "Was ist maschinelles Lernen?",
   "richtig": "Systeme lernen Muster aus Daten",
   "falsch": [
-   "Programmieren ohne Computer",
-   "Roboter bauen",
-   "Daten löschen"
+   "Systeme folgen festen If-Regeln",
+   "Roboter lernen durch Zuschauen",
+   "Programme schreiben sich selbst"
   ],
   "erklaerung": "Teilgebiet der KI; z. B. Klassifikation von Spam-Mails."
  },
@@ -4241,9 +4241,9 @@
   "frage": "Risiko bei generativer KI?",
   "richtig": "Halluzinationen (falsche Fakten)",
   "falsch": [
-   "Zu wenig Strom",
-   "Zu kleine Monitore",
-   "Keine Tastatur"
+   "Zu langsame Antwortzeiten",
+   "Zu hoher Speicherbedarf am PC",
+   "Nur Antworten auf Englisch"
   ],
   "erklaerung": "Ergebnisse immer prüfen – und keine vertraulichen Daten eingeben."
  },
@@ -4277,9 +4277,9 @@
   "frage": "Was ist Green IT?",
   "richtig": "Ressourcenschonender IT-Einsatz",
   "falsch": [
-   "IT nur im Freien",
-   "Grüne Monitore",
-   "Kostenlose Software"
+   "Software ohne Lizenzkosten",
+   "IT mit grünem Design",
+   "IT nur mit Ökostrom-Tarif"
   ],
   "erklaerung": "Z. B. effiziente Netzteile, Virtualisierung, lange Nutzung der Geräte."
  },
@@ -4313,9 +4313,9 @@
   "frage": "Was liefert SELECT COUNT(DISTINCT ort) FROM kunde?",
   "richtig": "Anzahl verschiedener Orte",
   "falsch": [
-   "Alle Orte",
+   "Liste aller verschiedenen Orte",
    "Anzahl aller Kunden",
-   "Den häufigsten Ort"
+   "Anzahl Kunden pro Ort"
   ],
   "erklaerung": "DISTINCT innerhalb von COUNT zählt jeden Wert nur einmal."
  },
@@ -4337,9 +4337,9 @@
   "frage": "Was bewirkt ROLLBACK?",
   "richtig": "Macht eine Transaktion rückgängig",
   "falsch": [
-   "Speichert dauerhaft",
-   "Löscht die Tabelle",
-   "Startet den Server neu"
+   "Speichert eine Transaktion dauerhaft",
+   "Startet eine neue Transaktion",
+   "Sperrt die Tabelle für andere"
   ],
   "erklaerung": "COMMIT bestätigt die Transaktion."
  },
@@ -4361,9 +4361,9 @@
   "frage": "Was kombiniert UNION?",
   "richtig": "Ergebnismengen zweier SELECTs",
   "falsch": [
-   "Zwei Tabellen per Schlüssel",
-   "Spalten zu einer",
-   "Zwei Datenbanken"
+   "Zwei Tabellen über einen Schlüssel",
+   "Gleiche Zeilen aus zwei SELECTs",
+   "Spalten aus zwei Tabellen"
   ],
   "erklaerung": "UNION entfernt Duplikate, UNION ALL nicht."
  },
@@ -4373,9 +4373,9 @@
   "frage": "Was ist eine NoSQL-Datenbank?",
   "richtig": "Nicht-relationaler Datenspeicher",
   "falsch": [
-   "Datenbank ohne Daten",
-   "Ein SQL-Dialekt",
-   "Eine Tabellenkalkulation"
+   "Relationale Datenbank ohne SQL",
+   "Datenbank ohne Schlüssel",
+   "Datenbank nur für Zahlen"
   ],
   "erklaerung": "Z. B. Dokument- (MongoDB) oder Key-Value-Datenbanken (Redis)."
  },
@@ -4385,9 +4385,9 @@
   "frage": "Was bedeutet Isolation (ACID)?",
   "richtig": "Transaktionen stören sich nicht",
   "falsch": [
-   "Daten sind verschlüsselt",
-   "Server stehen getrennt",
-   "Backups sind offline"
+   "Daten liegen verschlüsselt vor",
+   "Änderungen bleiben dauerhaft",
+   "Daten sind immer konsistent"
   ],
   "erklaerung": "Parallele Transaktionen verhalten sich, als liefen sie nacheinander."
  },
@@ -4397,9 +4397,9 @@
   "frage": "Was ist eine Anomalie in nicht normalisierten Tabellen?",
   "richtig": "Inkonsistenz durch Redundanz",
   "falsch": [
-   "Ein Hardwaredefekt",
-   "Ein Virus",
-   "Ein langsamer Index"
+   "Fehler durch fehlende Indizes",
+   "Fehler durch zu viele Tabellen",
+   "Langsame Abfragen durch Joins"
   ],
   "erklaerung": "Einfüge-, Änderungs- und Löschanomalien."
  },
@@ -4409,9 +4409,9 @@
   "frage": "Was ist referenzielle Integrität?",
   "richtig": "Fremdschlüssel zeigen auf echte Datensätze",
   "falsch": [
-   "Alle Felder sind gefüllt",
-   "Daten sind sortiert",
-   "Tabellen sind verschlüsselt"
+   "Jede Tabelle hat einen Primärschlüssel",
+   "Alle Pflichtfelder sind ausgefüllt",
+   "Daten werden in Tabellen sortiert"
   ],
   "erklaerung": "Ein Löschen des Kunden mit Bestellungen wird z. B. verhindert oder kaskadiert."
  },
@@ -4421,9 +4421,9 @@
   "frage": "Durchschnittliche Laufzeit von Quicksort?",
   "richtig": "O(n log n)",
   "falsch": [
-   "O(n²)",
-   "O(n)",
-   "O(log n)"
+   "O(n² log n)",
+   "O(log n)",
+   "O(n²)"
   ],
   "erklaerung": "Im Worst Case (schlechtes Pivot) O(n²)."
  },
@@ -4445,9 +4445,9 @@
   "frage": "Welche Datenstruktur hat Schlüssel-Wert-Paare?",
   "richtig": "Hashmap/Dictionary",
   "falsch": [
-   "Stack",
-   "Queue",
-   "Array ohne Index"
+   "Stack/Stapel",
+   "Queue/Warteschlange",
+   "Linked List/Liste"
   ],
   "erklaerung": "Zugriff über den Schlüssel im Mittel in O(1)."
  },
@@ -4481,9 +4481,9 @@
   "frage": "Was ist ein Konstruktor?",
   "richtig": "Methode zum Erzeugen eines Objekts",
   "falsch": [
-   "Ein Datenbankfeld",
-   "Ein Testfall",
-   "Eine Schnittstelle"
+   "Methode zum Löschen eines Objekts",
+   "Methode, die Attribute ausgibt",
+   "Klasse ohne eigene Attribute"
   ],
   "erklaerung": "Er initialisiert die Attribute beim Anlegen."
  },
@@ -4493,9 +4493,9 @@
   "frage": "Was bedeutet Multiplizität 0..* ?",
   "richtig": "Beliebig viele, auch keine",
   "falsch": [
-   "Genau eins",
-   "Mindestens eins",
-   "Höchstens eins"
+   "Mindestens eins, beliebig viele",
+   "Genau null oder genau eins",
+   "Höchstens eins, auch keins"
   ],
   "erklaerung": "1..* bedeutet mindestens eins."
  },
@@ -4541,9 +4541,9 @@
   "frage": "Was ist ein Mock-Objekt?",
   "richtig": "Simulierte Abhängigkeit im Test",
   "falsch": [
-   "Ein echter Server",
-   "Ein Fehlerbericht",
-   "Ein UML-Element"
+   "Echter Server für Integrationstests",
+   "Testfall mit erwartetem Fehler",
+   "Abstrakte Klasse im Testcode"
   ],
   "erklaerung": "Mocks ersetzen z. B. Datenbank oder API im Unit-Test."
  },
@@ -4553,9 +4553,9 @@
   "frage": "Was prüft ein Lasttest?",
   "richtig": "Verhalten unter hoher Nutzung",
   "falsch": [
-   "Rechtschreibung",
-   "Nur die Oberfläche",
-   "Einzelne Funktionen"
+   "Verhalten bei falschen Eingaben",
+   "Korrektheit einzelner Funktionen",
+   "Verhalten nach einem Update"
   ],
   "erklaerung": "Stresstests gehen bewusst über die Grenze hinaus."
  },
@@ -4565,9 +4565,9 @@
   "frage": "Was misst die Anweisungsüberdeckung (C0)?",
   "richtig": "Jede Anweisung mind. einmal ausgeführt",
   "falsch": [
-   "Jeder Zweig ausgeführt",
-   "Jeder Pfad ausgeführt",
-   "Jede Klasse getestet"
+   "Jeder Zweig mind. einmal ausgeführt",
+   "Jeder Pfad mind. einmal ausgeführt",
+   "Jede Bedingung einmal true/false"
   ],
   "erklaerung": "C1 = Zweige, C2 = Pfade (oft unpraktikabel)."
  },
@@ -4589,9 +4589,9 @@
   "frage": "Was schätzen Story Points?",
   "richtig": "Relativen Aufwand/Komplexität",
   "falsch": [
-   "Exakte Stunden",
-   "Kosten in Euro",
-   "Anzahl Bugs"
+   "Exakten Aufwand in Stunden",
+   "Kosten einer Story in Euro",
+   "Anzahl der Bugs pro Sprint"
   ],
   "erklaerung": "Häufig mit Planning Poker und Fibonacci-Zahlen."
  },
@@ -4601,9 +4601,9 @@
   "frage": "Was ist die Definition of Done?",
   "richtig": "Gemeinsame Kriterien für „fertig“",
   "falsch": [
-   "Abgabetermin des Projekts",
-   "Liste aller Bugs",
-   "Vertrag mit dem Kunden"
+   "Liste aller Aufgaben im Sprint",
+   "Liste aller bekannten Bugs",
+   "Vertrag über das Endprodukt"
   ],
   "erklaerung": "Sorgt für einheitliche Qualität jedes Inkrements."
  },
@@ -4637,9 +4637,9 @@
   "frage": "Wozu dient SNMP?",
   "richtig": "Überwachung von Netzwerkgeräten",
   "falsch": [
-   "Mailversand",
-   "Zeitsynchronisation",
-   "Dateiübertragung"
+   "Versand von E-Mails über Server",
+   "Synchronisation der Uhrzeit",
+   "Übertragung von Dateien"
   ],
   "erklaerung": "Monitoring-Systeme fragen Werte per SNMP ab."
  },
@@ -4661,9 +4661,9 @@
   "frage": "Wozu dient LDAP?",
   "richtig": "Zugriff auf Verzeichnisdienste",
   "falsch": [
-   "Webseiten ausliefern",
-   "IP-Adressen vergeben",
-   "Dateien drucken"
+   "Ausliefern von Webseiten",
+   "Vergabe von IP-Adressen",
+   "Auflösung von Domainnamen"
   ],
   "erklaerung": "Active Directory ist per LDAP abfragbar."
  },
@@ -4673,9 +4673,9 @@
   "frage": "Was ist Load Balancing?",
   "richtig": "Last auf mehrere Server verteilen",
   "falsch": [
-   "Strom sparen",
-   "Daten komprimieren",
-   "Ein Backup-Verfahren"
+   "Daten auf mehrere Platten spiegeln",
+   "Server bei Leerlauf abschalten",
+   "Anfragen in einer Queue speichern"
   ],
   "erklaerung": "Erhöht Verfügbarkeit und Leistung."
  },
@@ -4685,9 +4685,9 @@
   "frage": "Was bedeutet „REST ist zustandslos“?",
   "richtig": "Jede Anfrage enthält alle nötigen Infos",
   "falsch": [
-   "Server speichert Sitzungen",
-   "Keine Daten erlaubt",
-   "Nur GET erlaubt"
+   "Server speichert jede Sitzung des Nutzers",
+   "Nur GET-Anfragen sind erlaubt",
+   "Antworten dürfen nie gecacht werden"
   ],
   "erklaerung": "Der Server merkt sich zwischen Anfragen keinen Client-Zustand."
  },
@@ -4721,9 +4721,9 @@
   "frage": "Was ist CSRF?",
   "richtig": "Untergeschobene Anfrage im Nutzernamen",
   "falsch": [
-   "Ein CSS-Framework",
-   "Ein Datenbanktyp",
-   "Ein Hashverfahren"
+   "Eingeschleuster Script-Code im Browser",
+   "Eingeschleuste SQL-Befehle in Formulare",
+   "Abgefangene Sitzungscookies im WLAN"
   ],
   "erklaerung": "Schutz z. B. durch CSRF-Tokens und SameSite-Cookies."
  },
@@ -4733,9 +4733,9 @@
   "frage": "Welches Verfahren eignet sich zum Passwort-Hashen?",
   "richtig": "bcrypt/Argon2",
   "falsch": [
-   "Base64",
-   "MD5",
-   "ROT13"
+   "SHA-1/MD5",
+   "Base64/Hex",
+   "AES/ROT13"
   ],
   "erklaerung": "Langsame Hashes mit Salt erschweren Brute Force."
  },
@@ -4745,9 +4745,9 @@
   "frage": "Was ist CI/CD?",
   "richtig": "Automatisches Bauen, Testen, Ausliefern",
   "falsch": [
-   "Ein Designmuster",
-   "Ein Grafikformat",
-   "Ein Lizenzmodell"
+   "Automatisches Formatieren von Code",
+   "Einheitliches Design im Unternehmen",
+   "Lizenzmodell für Open Source"
   ],
   "erklaerung": "Continuous Integration / Continuous Delivery bzw. Deployment."
  },
@@ -4781,9 +4781,9 @@
   "frage": "Wer ist Träger der Unfallversicherung für Betriebe?",
   "richtig": "Berufsgenossenschaft",
   "falsch": [
-   "Krankenkasse",
-   "Arbeitsagentur",
-   "Rentenversicherung"
+   "Allgemeine Ortskrankenkasse",
+   "Bundesagentur für Arbeit",
+   "Deutsche Rentenversicherung"
   ],
   "erklaerung": "Sie kommt für Arbeits- und Wegeunfälle auf."
  },
@@ -4793,9 +4793,9 @@
   "frage": "Was regelt das Jugendarbeitsschutzgesetz u. a.?",
   "richtig": "Max. 8 Stunden Arbeit pro Tag",
   "falsch": [
-   "Mindestlohn für alle",
-   "Kündigungsschutz für Chefs",
-   "Steuerklassen"
+   "Mindestlohn für Auszubildende",
+   "Urlaub von 30 Tagen für alle",
+   "Kündigungsschutz nach Probezeit"
   ],
   "erklaerung": "Gilt für Beschäftigte unter 18 Jahren."
  },
@@ -4805,10 +4805,394 @@
   "frage": "Was ist ein Streik?",
   "richtig": "Gemeinsame Arbeitsniederlegung",
   "falsch": [
-   "Kündigung durch den Chef",
-   "Ein Tarifvertrag",
-   "Eine Abmahnung"
+   "Kündigung vieler Mitarbeiter",
+   "Aussperrung durch Arbeitgeber",
+   "Abmahnung durch den Betriebsrat"
   ],
   "erklaerung": "Rechtmäßig nur von Gewerkschaften im Tarifkonflikt organisiert."
+ },
+ {
+  "pruefung": "AP1",
+  "thema": "Modellierung",
+  "frage": "Welches UML-Diagramm zeigt Klassen und Beziehungen?",
+  "richtig": "Klassendiagramm",
+  "falsch": [
+   "Sequenzdiagramm",
+   "Aktivitätsdiagramm",
+   "Zustandsdiagramm"
+  ],
+  "erklaerung": "Das Klassendiagramm zeigt Attribute, Methoden und Beziehungen wie Vererbung oder Assoziation."
+ },
+ {
+  "pruefung": "AP1",
+  "thema": "Modellierung",
+  "frage": "Was stellt ein Aktivitätsdiagramm dar?",
+  "richtig": "Ablauf von Aktionen mit Verzweigungen",
+  "falsch": [
+   "Klassen mit Attributen und Methoden",
+   "Nachrichten zwischen Objekten",
+   "Hardwareknoten und Verbindungen"
+  ],
+  "erklaerung": "Aktivitätsdiagramme zeigen Abläufe mit Start, Aktionen, Entscheidungen und Ende."
+ },
+ {
+  "pruefung": "AP1",
+  "thema": "Modellierung",
+  "frage": "Symbol für eine Entscheidung im Aktivitätsdiagramm?",
+  "richtig": "Raute",
+  "falsch": [
+   "Rechteck",
+   "Kreis",
+   "Pfeil"
+  ],
+  "erklaerung": "An der Raute verzweigt der Ablauf je nach Bedingung (Guard in eckigen Klammern)."
+ },
+ {
+  "pruefung": "AP1",
+  "thema": "Modellierung",
+  "frage": "Was bedeutet + vor einem Attribut im Klassendiagramm?",
+  "richtig": "public",
+  "falsch": [
+   "private",
+   "protected",
+   "static"
+  ],
+  "erklaerung": "+ = public, − = private, # = protected, ~ = package."
+ },
+ {
+  "pruefung": "AP1",
+  "thema": "Modellierung",
+  "frage": "Was bedeutet − vor einem Attribut im Klassendiagramm?",
+  "richtig": "private",
+  "falsch": [
+   "public",
+   "protected",
+   "abstract"
+  ],
+  "erklaerung": "Auf private Attribute kann nur die eigene Klasse zugreifen."
+ },
+ {
+  "pruefung": "AP1",
+  "thema": "Modellierung",
+  "frage": "Kardinalität 1:n im ER-Modell bedeutet …",
+  "richtig": "Einem Datensatz sind viele zugeordnet",
+  "falsch": [
+   "Jeder Datensatz genau einem anderen",
+   "Viele Datensätze vielen anderen",
+   "Kein Datensatz hat Beziehungen"
+  ],
+  "erklaerung": "Beispiel: Ein Kunde hat viele Bestellungen, jede Bestellung gehört zu genau einem Kunden."
+ },
+ {
+  "pruefung": "AP1",
+  "thema": "Modellierung",
+  "frage": "Wie löst man eine m:n-Beziehung relational auf?",
+  "richtig": "Mit einer Zwischentabelle",
+  "falsch": [
+   "Mit einem zusätzlichen Index",
+   "Mit einer gemeinsamen Spalte",
+   "Durch Zusammenlegen der Tabellen"
+  ],
+  "erklaerung": "Die Zwischentabelle enthält die Fremdschlüssel beider Tabellen."
+ },
+ {
+  "pruefung": "AP1",
+  "thema": "Modellierung",
+  "frage": "Was zeigt ein Programmablaufplan (PAP)?",
+  "richtig": "Ablauf eines Programms mit Symbolen",
+  "falsch": [
+   "Klassen und ihre Beziehungen",
+   "Tabellen und ihre Schlüssel",
+   "Akteure und Anwendungsfälle"
+  ],
+  "erklaerung": "PAP nach DIN 66001: Oval = Start/Ende, Rechteck = Operation, Raute = Verzweigung."
+ },
+ {
+  "pruefung": "AP1",
+  "thema": "Modellierung",
+  "frage": "Was zeigt ein Struktogramm (Nassi-Shneiderman)?",
+  "richtig": "Algorithmus als verschachtelte Blöcke",
+  "falsch": [
+   "Netzwerk als Sterntopologie",
+   "Datenbank als Tabellenschema",
+   "Projektplan als Balkendiagramm"
+  ],
+  "erklaerung": "Struktogramme stellen Sequenz, Verzweigung und Schleifen als Blöcke dar."
+ },
+ {
+  "pruefung": "AP1",
+  "thema": "KI & Trends",
+  "frage": "Was ist ein Large Language Model (LLM)?",
+  "richtig": "Sprachmodell, trainiert auf viel Text",
+  "falsch": [
+   "Datenbank mit fertigen Antworten",
+   "Regelwerk aus festen If-Abfragen",
+   "Suchmaschine mit eigenem Index"
+  ],
+  "erklaerung": "LLMs sagen auf Basis gelernter Muster das nächste Token voraus."
+ },
+ {
+  "pruefung": "AP1",
+  "thema": "KI & Trends",
+  "frage": "Was ist ein Prompt?",
+  "richtig": "Eingabe bzw. Anweisung an eine KI",
+  "falsch": [
+   "Ausgabe bzw. Antwort einer KI",
+   "Trainingsdatensatz einer KI",
+   "Rechenkern auf der Grafikkarte"
+  ],
+  "erklaerung": "Gute Prompts sind klar, enthalten Kontext und ein gewünschtes Format."
+ },
+ {
+  "pruefung": "AP1",
+  "thema": "KI & Trends",
+  "frage": "Was regelt der EU AI Act?",
+  "richtig": "Pflichten für KI nach Risikostufen",
+  "falsch": [
+   "Preise für KI-Dienste in der EU",
+   "Steuern auf KI-Unternehmen",
+   "Datenschutz nur für Bilder"
+  ],
+  "erklaerung": "KI-Systeme werden nach Risiko eingestuft: unannehmbar, hoch, begrenzt, minimal."
+ },
+ {
+  "pruefung": "AP1",
+  "thema": "KI & Trends",
+  "frage": "Was ist überwachtes Lernen?",
+  "richtig": "Training mit gelabelten Beispieldaten",
+  "falsch": [
+   "Training ganz ohne Beispieldaten",
+   "Lernen nur durch Belohnung",
+   "Lernen durch Kopieren von Code"
+  ],
+  "erklaerung": "Beim überwachten Lernen ist zu jedem Beispiel die richtige Lösung bekannt."
+ },
+ {
+  "pruefung": "AP1",
+  "thema": "KI & Trends",
+  "frage": "Datenschutz-Tipp bei Chatbots im Betrieb?",
+  "richtig": "Keine personenbezogenen Daten eingeben",
+  "falsch": [
+   "Immer echte Kundennamen nutzen",
+   "Passwörter zum Testen eingeben",
+   "Antworten nie überprüfen"
+  ],
+  "erklaerung": "Eingaben können gespeichert oder zum Training genutzt werden (DSGVO beachten)."
+ },
+ {
+  "pruefung": "AP1",
+  "thema": "KI & Trends",
+  "frage": "Was ist ein Bias in KI-Systemen?",
+  "richtig": "Verzerrung durch einseitige Daten",
+  "falsch": [
+   "Zu schnelle Antworten der KI",
+   "Fehlender Internetzugang der KI",
+   "Zu kleine Grafikkarte im Server"
+  ],
+  "erklaerung": "Sind Trainingsdaten einseitig, trifft die KI unfaire oder falsche Entscheidungen."
+ },
+ {
+  "pruefung": "AP1",
+  "thema": "KI & Trends",
+  "frage": "Was ist Edge Computing?",
+  "richtig": "Daten nah an der Quelle verarbeiten",
+  "falsch": [
+   "Alle Daten zentral in der Cloud",
+   "Rechnen nur auf Großrechnern",
+   "Verarbeitung erst am Monatsende"
+  ],
+  "erklaerung": "Spart Bandbreite und senkt Latenz, z. B. bei IoT-Sensoren."
+ },
+ {
+  "pruefung": "AP1",
+  "thema": "KI & Trends",
+  "frage": "Was ist IoT?",
+  "richtig": "Vernetzte Alltagsgeräte und Sensoren",
+  "falsch": [
+   "Interne Offline-Technik im Büro",
+   "Ein Betriebssystem für Server",
+   "Eine Programmiersprache für Web"
+  ],
+  "erklaerung": "Internet of Things: Geräte wie Thermostate oder Maschinen senden Daten ins Netz."
+ },
+ {
+  "pruefung": "AP1",
+  "thema": "Programmierung",
+  "frage": "Welche Schleife läuft mindestens einmal?",
+  "richtig": "do-while",
+  "falsch": [
+   "while",
+   "for",
+   "foreach"
+  ],
+  "erklaerung": "Bei do-while wird die Bedingung erst am Ende geprüft."
+ },
+ {
+  "pruefung": "AP1",
+  "thema": "Programmierung",
+  "frage": "Ergebnis von 17 % 5?",
+  "richtig": "2",
+  "falsch": [
+   "3",
+   "3,4",
+   "12"
+  ],
+  "erklaerung": "Modulo liefert den Rest: 17 = 3 · 5 + 2."
+ },
+ {
+  "pruefung": "AP1",
+  "thema": "Programmierung",
+  "frage": "Index des ersten Array-Elements in Java/Python?",
+  "richtig": "0",
+  "falsch": [
+   "1",
+   "−1",
+   "null"
+  ],
+  "erklaerung": "Arrays beginnen in den meisten Sprachen bei Index 0."
+ },
+ {
+  "pruefung": "AP1",
+  "thema": "Programmierung",
+  "frage": "Was ist ein Syntaxfehler?",
+  "richtig": "Verstoß gegen die Regeln der Sprache",
+  "falsch": [
+   "Falsches Ergebnis zur Laufzeit",
+   "Absturz wegen leerer Variable",
+   "Zu langsamer Algorithmus"
+  ],
+  "erklaerung": "Syntaxfehler findet schon der Compiler bzw. Interpreter vor dem Start."
+ },
+ {
+  "pruefung": "AP1",
+  "thema": "Programmierung",
+  "frage": "Was macht eine Funktion mit return?",
+  "richtig": "Gibt einen Wert an den Aufrufer zurück",
+  "falsch": [
+   "Startet das Programm von vorne",
+   "Gibt einen Wert auf dem Bildschirm aus",
+   "Beendet die ganze Anwendung"
+  ],
+  "erklaerung": "return beendet die Funktion und liefert den Rückgabewert."
+ },
+ {
+  "pruefung": "AP1",
+  "thema": "Programmierung",
+  "frage": "Was ist eine Variable?",
+  "richtig": "Benannter Speicherplatz für einen Wert",
+  "falsch": [
+   "Fester Wert, der sich nie ändert",
+   "Befehl zum Wiederholen von Code",
+   "Fehlermeldung des Compilers"
+  ],
+  "erklaerung": "Der Wert einer Variablen kann sich während des Programms ändern."
+ },
+ {
+  "pruefung": "AP1",
+  "thema": "Programmierung",
+  "frage": "x = 5; x += 3; Welchen Wert hat x?",
+  "richtig": "8",
+  "falsch": [
+   "5",
+   "3",
+   "53"
+  ],
+  "erklaerung": "x += 3 ist die Kurzform von x = x + 3."
+ },
+ {
+  "pruefung": "AP1",
+  "thema": "Programmierung",
+  "frage": "Wann ist (a && b) wahr?",
+  "richtig": "Wenn a und b beide wahr sind",
+  "falsch": [
+   "Wenn a oder b wahr ist",
+   "Wenn a und b beide falsch sind",
+   "Wenn genau eins von beiden wahr ist"
+  ],
+  "erklaerung": "&& ist das logische UND, || das logische ODER."
+ },
+ {
+  "pruefung": "AP2",
+  "thema": "Datenbanken",
+  "frage": "Wozu dient GROUP BY?",
+  "richtig": "Zeilen mit gleichem Wert zusammenfassen",
+  "falsch": [
+   "Ergebnis nach einer Spalte sortieren",
+   "Doppelte Zeilen dauerhaft löschen",
+   "Zwei Tabellen über Schlüssel verbinden"
+  ],
+  "erklaerung": "Meist mit Aggregatfunktionen wie COUNT, SUM oder AVG."
+ },
+ {
+  "pruefung": "AP2",
+  "thema": "Datenbanken",
+  "frage": "Wo filtert man Gruppen nach COUNT(*) > 5?",
+  "richtig": "HAVING",
+  "falsch": [
+   "WHERE",
+   "ORDER BY",
+   "LIMIT"
+  ],
+  "erklaerung": "WHERE filtert Zeilen vor dem Gruppieren, HAVING filtert Gruppen danach."
+ },
+ {
+  "pruefung": "AP2",
+  "thema": "Datenbanken",
+  "frage": "Was macht ein Index in einer Tabelle?",
+  "richtig": "Beschleunigt die Suche nach Werten",
+  "falsch": [
+   "Verschlüsselt die Spalte",
+   "Verhindert doppelte Tabellen",
+   "Sichert die Tabelle als Backup"
+  ],
+  "erklaerung": "Indizes beschleunigen Lesen, kosten aber Speicher und Zeit beim Schreiben."
+ },
+ {
+  "pruefung": "AP2",
+  "thema": "Datenbanken",
+  "frage": "Welcher Befehl entfernt eine ganze Tabelle?",
+  "richtig": "DROP TABLE",
+  "falsch": [
+   "DELETE FROM",
+   "TRUNCATE ROW",
+   "REMOVE TABLE"
+  ],
+  "erklaerung": "DELETE löscht Zeilen, DROP TABLE entfernt Tabelle samt Struktur."
+ },
+ {
+  "pruefung": "AP2",
+  "thema": "Datenbanken",
+  "frage": "Was bedeutet Atomarität (ACID)?",
+  "richtig": "Alles oder nichts wird ausgeführt",
+  "falsch": [
+   "Daten liegen verschlüsselt vor",
+   "Änderungen sind sofort sichtbar",
+   "Jede Zeile hat einen Schlüssel"
+  ],
+  "erklaerung": "Eine Transaktion wird ganz oder gar nicht ausgeführt."
+ },
+ {
+  "pruefung": "AP2",
+  "thema": "Datenbanken",
+  "frage": "Welcher JOIN liefert nur Treffer in beiden Tabellen?",
+  "richtig": "INNER JOIN",
+  "falsch": [
+   "LEFT JOIN",
+   "RIGHT JOIN",
+   "FULL JOIN"
+  ],
+  "erklaerung": "INNER JOIN gibt nur Zeilen aus, die in beiden Tabellen passen."
+ },
+ {
+  "pruefung": "AP2",
+  "thema": "Entwurfsmuster",
+  "frage": "Wofür steht MVC?",
+  "richtig": "Model, View, Controller",
+  "falsch": [
+   "Main, Value, Class",
+   "Module, Version, Code",
+   "Model, Variable, Config"
+  ],
+  "erklaerung": "Trennt Daten (Model), Anzeige (View) und Steuerung (Controller)."
  }
 ]

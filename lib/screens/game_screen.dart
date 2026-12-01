@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import '../audio/sound.dart';
 import '../data/account.dart';
 import '../data/cosmetics.dart';
+import '../data/leaderboard.dart';
 import '../data/progress.dart';
 import '../data/question_bank.dart';
 import '../data/quests.dart';
@@ -130,6 +131,8 @@ class _GameScreenState extends State<GameScreen>
       stats.distance = game.distance.floor();
     }
     final rec = await p.submitScore(widget.modeKey, game.score);
+    // Gemeinsame Rangliste (läuft im Hintergrund, Ergebnis erscheint im Endbildschirm)
+    Leaderboard.instance.submit(game.score, widget.modeKey);
     await p.addCoins(game.coins);
     final levelBefore = p.level;
     final levels = await p.addXp(stats.xp);
@@ -969,6 +972,19 @@ class _Hud extends StatelessWidget {
             SizedBox(height: 12 * s),
             _resultLine(result!),
           ],
+          ValueListenableBuilder<String?>(
+            valueListenable: Leaderboard.instance.lastResult,
+            builder: (_, text, __) => text == null
+                ? const SizedBox.shrink()
+                : Padding(
+                    padding: EdgeInsets.only(top: 8 * s),
+                    child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                      Icon(Icons.leaderboard, size: 18 * s, color: kAccent),
+                      SizedBox(width: 6 * s),
+                      Flexible(child: Text(text, style: _t(15, c: kAccent, w: FontWeight.w700))),
+                    ]),
+                  ),
+          ),
           SizedBox(height: 16 * s),
           if (wrong.isNotEmpty && onReview != null) ...[
             Container(

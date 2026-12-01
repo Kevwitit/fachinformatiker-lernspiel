@@ -8,7 +8,7 @@
 
 Ein Endless-Runner in 3D-Optik, in dem du für die Abschlussprüfung (AP1 und AP2) der Fachinformatiker lernst: Du läufst durch die richtige Antwort, statt sie anzuklicken.
 
-> **English:** A cross-platform endless runner (Flutter) for German IT apprentices preparing for their AP1/AP2 exams. 401 built-in questions plus 2,965 flashcards, spaced repetition for wrong answers, cloud save via Netlify Functions, and CI builds for Web, Windows, macOS, Linux and Android.
+> **English:** A cross-platform endless runner (Flutter) for German IT apprentices preparing for their AP1/AP2 exams. 433 built-in questions, generated calculation tasks, a live leaderboard, 2,965 flashcards, spaced repetition for wrong answers, cloud save via Netlify Functions, and CI builds for Web, Windows, macOS, Linux and Android.
 
 **Technik:** Flutter/Dart (ca. 8.500 Zeilen), eigene 3D-Projektion auf Canvas ohne Game-Engine, synthetisch erzeugter Sound, Netlify Identity + Blobs für den Spielstand, GitHub Actions für Tests und Release-Builds.
 
@@ -19,6 +19,15 @@ Lizenz: AGPL-3.0 (siehe `LICENSE` und `NOTICE.md`).
 - **Downloads** für Windows, Mac, Linux und Android: https://github.com/karoll187871-crypto/fachinformatiker-lernspiel/releases/latest
 
 Ein **Konto** (im Spiel oben rechts) speichert deinen Spielstand online. Mit derselben E-Mail spielst du auf jedem Gerät weiter.
+
+## Neu in Version 2.4
+
+- **Rangliste (live):** Beim ersten Start fragt das Spiel nach einem Spitznamen. Nach jedem Lauf in AP1, AP2, Gemischt oder Rechnen wird der beste Punktestand eingetragen, egal ob im Browser, unter Windows, Mac, Linux oder Android. Die Rangliste aktualisiert sich alle 8 Sekunden (`netlify/functions/leaderboard.mts`). Gespeichert werden nur Spitzname, Punkte und eine zufällige Spieler-ID, keine E-Mail und kein echter Name.
+- **Rechentraining:** Unendlich viele Rechenaufgaben wie in der AP1 (Subnetting, Netz- und Broadcastadresse, Binär/Hex, Übertragungszeit, Speicherbedarf, KiB/MiB, RAID, Netto/Brutto). Die Falschantworten sind typische Rechenfehler (`lib/data/calc_questions.dart`).
+- **Prüfungsreife:** Zeigt pro Thema, wie viel du schon gemeistert hast, und startet auf Knopfdruck einen Lauf mit deinen drei schwächsten Themen.
+- **Fairere Fragen:** Bei vielen Fragen war die richtige Antwort deutlich länger als die falschen und damit leicht zu erraten. 150 Fragen haben neue, gleich lange Falschantworten bekommen, ein Test prüft das jetzt automatisch.
+- **Lernkarten nicht mehr im Lauf:** Die Lernkarten hatten als Falschantworten zufällige Antworten anderer Karten (z. B. „::1“ als Antwort auf eine Subnetzmaske). Sie bleiben im Lernkarten-Modus, im Rennen laufen nur noch die geprüften Fragen.
+- **32 neue Fragen** für Modellierung, KI & Trends, Programmierung und Datenbanken.
 
 ## Neu in Version 2.2
 
@@ -59,7 +68,7 @@ Ein **Konto** (im Spiel oben rechts) speichert deinen Spielstand online. Mit der
 
 ## Fragen bearbeiten
 
-Neue Fragen kannst du in `tool/neue_fragen.py` ergänzen. Danach `python tool/neue_fragen.py` ausführen. Das Skript prüft doppelte und zu lange Antworten (max. 44 Zeichen, damit sie auf die Tore passen) und sortiert die Fragen in `fragen.json` ein.
+Neue Fragen kannst du in `tool/neue_fragen.py` ergänzen. Achte darauf, dass die falschen Antworten ungefähr so lang sind wie die richtige, sonst schlägt der Test fehl. Danach `python tool/neue_fragen.py` ausführen. Das Skript prüft doppelte und zu lange Antworten (max. 44 Zeichen, damit sie auf die Tore passen) und sortiert die Fragen in `fragen.json` ein.
 
 
 Alle Fragen stehen in `assets/questions/fragen.json`:
@@ -100,6 +109,8 @@ lib/
 │   ├── progress.dart        # Highscore, Statistik (shared_preferences)
 │   ├── account.dart         # Konto und Cloud-Spielstand
 │   ├── quests.dart          # Tagesquests
+│   ├── calc_questions.dart  # Rechentraining (generierte Aufgaben)
+│   ├── leaderboard.dart     # Rangliste (Client)
 │   └── cosmetics.dart       # Skins, Laufspuren, Kisten
 ├── game/
 │   ├── engine.dart          # Spiellogik, Physik, Kollision, Tore
@@ -108,7 +119,8 @@ lib/
 │   └── sky.dart             # Himmel und Hintergrund
 └── screens/                 # Menü, Spiel + HUD, Katalog, Lernkarten, Shop, Konto, Einstellungen
 netlify/functions/save.mts   # Spielstand speichern (Netlify Blobs)
-test/engine_test.dart        # Prüft Spiellogik und Fragenkatalog
+netlify/functions/leaderboard.mts  # Rangliste (Netlify Blobs)
+test/                        # Spiellogik, Fragenkatalog, Rechenaufgaben, Rangliste
 tool/                        # Fragen-Import, Linux-Build, Windows-Installer
 windows/runner/              # Vollbild-Kanal "lernspiel/window"
 ```

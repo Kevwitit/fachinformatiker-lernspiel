@@ -1,7 +1,7 @@
 name: fachinformatiker_lernspiel
-description: 3D-PrÃƒÂ¼fungs-Runner fÃƒÂ¼r Fachinformatiker AP1/AP2
+description: 3D-Prüfungs-Runner für Fachinformatiker AP1/AP2
 publish_to: none
-version: 2.3.0+5
+version: 2.4.0+6
 
 environment:
   sdk: ">=3.0.0 <4.0.0"

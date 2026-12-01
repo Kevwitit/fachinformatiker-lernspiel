@@ -4,7 +4,7 @@ name: Build
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'update-*']
     tags: ['v*']
   workflow_dispatch:
 
@@ -26,6 +26,27 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter test
+
+  # Web-Version bauen und als Branch "netlify-web" ablegen (wird von dort auf Netlify veröffentlicht)
+  web:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter build web --release
+      - name: Web-Build in Branch netlify-web legen
+        if: github.event_name == 'push'
+        run: |
+          cd build/web
+          git init -q -b netlify-web
+          git add -A
+          git -c user.name=github-actions -c user.email=actions@github.com commit -qm "Web-Build ${GITHUB_SHA::7} (${GITHUB_REF_NAME})"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" netlify-web
 
   linux:
     needs: test

@@ -359,7 +359,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ]),
               _section(Icons.quiz, 'Eigene Fragen', [
                 Text(
-                    'Eingebaut: ${widget.bank.builtIn.length} Fragen · Lernkarten: ${widget.bank.cards.length} (davon ${widget.bank.cardQuestions.length} im Lauf) · Eigene: ${widget.bank.custom.length}',
+                    'Eingebaut: ${widget.bank.builtIn.length} Fragen · Lernkarten: ${widget.bank.cards.length} (im Lernkarten-Modus) · Eigene: ${widget.bank.custom.length}',
                     style: const TextStyle(fontWeight: FontWeight.w700)),
                 const SizedBox(height: 6),
                 const Text(

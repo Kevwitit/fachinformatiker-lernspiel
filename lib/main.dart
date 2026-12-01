@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 
 import 'audio/sound.dart';
 import 'data/account.dart';
+import 'data/leaderboard.dart';
 import 'data/progress.dart';
 import 'data/question_bank.dart';
 import 'game/quality.dart';
@@ -17,11 +18,11 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final progress = await Progress.load();
   final bank = await QuestionBank.load(customJson: progress.customQuestionsJson)
-    ..includeCards = progress.includeCards
     ..ap2Track = progress.ap2Track;
   await progress.ensureQuests(bank.topics(null));
   await SkyStore.apply(progress);
   await Account.instance.init(progress);
+  await Leaderboard.instance.init();
   QualityGovernor.instance
     ..setMode(progress.quality)
     ..start();
@@ -77,9 +78,7 @@ class _LernspielAppState extends State<LernspielApp> {
   /// Spielstand aus der Cloud wurde geladen: alles neu einlesen.
   Future<void> _onRestored() async {
     final p = widget.progress;
-    widget.bank
-      ..includeCards = p.includeCards
-      ..ap2Track = p.ap2Track;
+    widget.bank.ap2Track = p.ap2Track;
     await SkyStore.apply(p);
     await p.ensureQuests(widget.bank.topics(null));
     if (mounted) setState(() => _generation++);

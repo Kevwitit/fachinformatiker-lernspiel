@@ -70,11 +70,11 @@ class QuestionBank {
   /// Alle Lernkarten (für den Lernkarten-Modus).
   final List<Flashcard> cards;
 
-  /// Lernkarten, die als 3-Antworten-Frage ins Rennen passen.
+  /// Lernkarten als 3-Antworten-Frage. Kommen seit Version 2.4 nicht mehr
+  /// im Lauf dran: Die Falschantworten waren zufällige Antworten anderer
+  /// Karten und damit viel zu leicht zu erraten. Die Karten gibt es weiter
+  /// im Lernkarten-Modus.
   final List<Question> cardQuestions;
-
-  /// Lernkarten im Lauf mitmischen?
-  bool includeCards = true;
 
   /// AP2-Fachrichtung für Lernkarten: 'beide', 'FIAE' oder 'FISI'
   String ap2Track = 'beide';
@@ -82,11 +82,7 @@ class QuestionBank {
   bool _trackOk(String bereich) =>
       ap2Track == 'beide' || !bereich.startsWith('AP2') || bereich.endsWith(ap2Track);
 
-  List<Question> get all => [
-        ...builtIn,
-        ...custom,
-        if (includeCards) ...cardQuestions.where((q) => _trackOk(q.bereich)),
-      ];
+  List<Question> get all => [...builtIn, ...custom];
 
   List<Flashcard> cardsFor(String? exam) => cards
       .where((c) => (exam == null || c.pruefung == exam) && _trackOk(c.bereich))
