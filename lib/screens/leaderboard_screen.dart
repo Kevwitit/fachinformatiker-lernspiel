@@ -50,14 +50,14 @@ Future<bool> askPlayerName(BuildContext context, {bool firstStart = false}) asyn
               onSubmitted: (_) => save(),
               decoration: InputDecoration(
                 labelText: 'Spitzname',
-                hintText: 'z. B. Kev_FIAE',
+                hintText: 'z. B. TurboByte',
                 errorText: error,
                 border: const OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: 4),
             const Text(
-              'Tipp: Nimm einen Spitznamen, nicht deinen vollen echten Namen. '
+              'Tipp: Nimm einen Fantasienamen. Kein echter Name, keine Klasse, keine Schule, kein Betrieb. '
               'Gespeichert werden nur Spitzname und Punkte, keine E-Mail.',
               style: TextStyle(color: Colors.white60, fontSize: 12),
             ),
