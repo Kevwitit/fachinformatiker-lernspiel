@@ -1,5 +1,17 @@
 # Fachinformatiker Prüfungs-Runner (AP1 / AP2)
 
+[![Build](https://github.com/karoll187871-crypto/fachinformatiker-lernspiel/actions/workflows/build.yml/badge.svg)](https://github.com/karoll187871-crypto/fachinformatiker-lernspiel/actions/workflows/build.yml)
+[![Release](https://img.shields.io/github/v/release/karoll187871-crypto/fachinformatiker-lernspiel)](https://github.com/karoll187871-crypto/fachinformatiker-lernspiel/releases/latest)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
+![Flutter](https://img.shields.io/badge/Flutter-Dart-02569B?logo=flutter)
+![Platforms](https://img.shields.io/badge/platforms-Web%20%7C%20Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android-informational)
+
+Ein Endless-Runner in 3D-Optik, in dem du für die Abschlussprüfung (AP1 und AP2) der Fachinformatiker lernst: Du läufst durch die richtige Antwort, statt sie anzuklicken.
+
+> **English:** A cross-platform endless runner (Flutter) for German IT apprentices preparing for their AP1/AP2 exams. 401 built-in questions plus 2,965 flashcards, spaced repetition for wrong answers, cloud save via Netlify Functions, and CI builds for Web, Windows, macOS, Linux and Android.
+
+**Technik:** Flutter/Dart (ca. 8.500 Zeilen), eigene 3D-Projektion auf Canvas ohne Game-Engine, synthetisch erzeugter Sound, Netlify Identity + Blobs für den Spielstand, GitHub Actions für Tests und Release-Builds.
+
 Lizenz: AGPL-3.0 (siehe `LICENSE` und `NOTICE.md`).
 
 **Spielen:**
@@ -81,12 +93,22 @@ Die EXE liegt danach in `build\windows\x64\runner\Release\`.
 lib/
 ├── main.dart                # Start, F11-Vollbild
 ├── ui.dart                  # Farben, Skalierung, Fenstersteuerung
-├── data/question_bank.dart  # Fragen laden, Fragen-Deck (Wiederholung)
-├── data/progress.dart       # Highscore, Statistik (shared_preferences)
-├── game/engine.dart         # Spiellogik, Physik, Kollision, Tore
-├── game/renderer.dart       # 3D-Perspektivprojektion auf Canvas
-└── screens/                 # Menü, Spiel + HUD, Fragenkatalog
+├── platform.dart            # Unterschiede Web / Desktop / Handy
+├── audio/                   # Synthesizer für Musik und Effekte, YouTube-Links
+├── data/
+│   ├── question_bank.dart   # Fragen laden, Fragen-Deck (Wiederholung)
+│   ├── progress.dart        # Highscore, Statistik (shared_preferences)
+│   ├── account.dart         # Konto und Cloud-Spielstand
+│   ├── quests.dart          # Tagesquests
+│   └── cosmetics.dart       # Skins, Laufspuren, Kisten
+├── game/
+│   ├── engine.dart          # Spiellogik, Physik, Kollision, Tore
+│   ├── renderer.dart        # 3D-Perspektivprojektion auf Canvas
+│   ├── quality.dart         # Grafik-Auto (misst FPS, senkt Qualität)
+│   └── sky.dart             # Himmel und Hintergrund
+└── screens/                 # Menü, Spiel + HUD, Katalog, Lernkarten, Shop, Konto, Einstellungen
+netlify/functions/save.mts   # Spielstand speichern (Netlify Blobs)
+test/engine_test.dart        # Prüft Spiellogik und Fragenkatalog
+tool/                        # Fragen-Import, Linux-Build, Windows-Installer
 windows/runner/              # Vollbild-Kanal "lernspiel/window"
 ```
-
-Die alte Version liegt unverändert in `_backup_alte_version_2026-11-25/`.
