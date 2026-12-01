@@ -25,6 +25,7 @@ class SettingsScreen extends StatefulWidget {
 
 class _SettingsScreenState extends State<SettingsScreen> {
   final _yt = TextEditingController();
+  final _musicKey = GlobalKey();
   String? _ytError;
 
   Progress get p => widget.progress;
@@ -49,15 +50,40 @@ class _SettingsScreenState extends State<SettingsScreen> {
       type: FileType.custom,
       allowedExtensions: const ['mp3', 'wav', 'm4a', 'aac', 'wma', 'flac'],
     );
-    final paths = files.map((f) => f.path).whereType<String>().toList();
-    if (paths.isEmpty) return;
+    if (files.isEmpty) return;
     final lib = p.library;
-    for (final f in paths) {
-      if (lib.any((e) => e.value == f)) continue;
-      lib.add(MusicEntry('file', f, f.split(Platform.pathSeparator).last));
+    for (final f in files) {
+      if (isWeb) {
+        // Im Browser gibt es keine Pfade, nur den Inhalt
+        final bytes = await f.readAsBytes();
+        if (bytes.isEmpty) continue;
+        final key = 'web:${f.name}:${bytes.length}';
+        MusicEntry.webAudio[key] = bytes;
+        if (!lib.any((e) => e.value == key)) lib.add(MusicEntry('web', key, f.name));
+      } else {
+        final path = f.path;
+        if (path == null || lib.any((e) => e.value == path)) continue;
+        lib.add(MusicEntry('file', path, path.split(Platform.pathSeparator).last));
+      }
     }
     await p.setLibrary(lib);
     if (mounted) setState(() {});
+  }
+
+  /// Klick auf „Meine Musik“: Ist die Liste leer, wird nichts umgeschaltet
+  /// (Spielmusik läuft weiter) und der Bereich „Meine Musik“ wird angezeigt.
+  Future<void> _selectLibrary() async {
+    if (p.library.isEmpty) {
+      final ctx = _musicKey.currentContext;
+      if (ctx != null) {
+        await Scrollable.ensureVisible(ctx,
+            duration: const Duration(milliseconds: 350), alignment: 0.05);
+      }
+      _snack('Füge zuerst Musik hinzu, dann auf ▶ drücken.');
+      return;
+    }
+    await p.setMusicSource('library');
+    await Sound.instance.refresh();
   }
 
   Future<void> _remove(int i) async {
@@ -209,23 +235,34 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ],
                   selected: {p.musicSource},
                   onSelectionChanged: (v) async {
+                    if (v.first == p.musicSource) return;
                     if (v.first == 'game') {
                       await Sound.instance.stopLibrary();
                     } else {
-                      await p.setMusicSource('library');
-                      await Sound.instance.refresh();
+                      await _selectLibrary();
                     }
-                    setState(() {});
+                    if (mounted) setState(() {});
                   },
                 ),
               ]),
-              if (hasFileSystem)
-              _section(Icons.library_music, 'Meine Musik', [
-                const Text(
-                    'Füge Musikdateien oder YouTube-Links hinzu und drück ▶. Die Musik läuft dann im Menü und beim Rennen, '
-                    'nacheinander in dieser Reihenfolge. YouTube spielt nur den Ton ab, ohne Fenster.',
-                    style: TextStyle(color: Colors.white70)),
+              KeyedSubtree(
+                key: _musicKey,
+                child: _section(Icons.library_music, 'Meine Musik', [
+                Text(
+                    isWeb
+                        ? 'Füge Musikdateien hinzu und drück ▶. Die Musik läuft dann im Menü und beim Rennen, '
+                            'nacheinander in dieser Reihenfolge. Im Browser bleibt sie nur bis zum Neuladen der Seite.'
+                        : 'Füge Musikdateien oder YouTube-Links hinzu und drück ▶. Die Musik läuft dann im Menü und beim Rennen, '
+                            'nacheinander in dieser Reihenfolge. YouTube spielt nur den Ton ab, ohne Fenster.',
+                    style: const TextStyle(color: Colors.white70)),
                 const SizedBox(height: 10),
+                if (!YoutubePlayer.supported)
+                  OutlinedButton.icon(
+                    onPressed: _addMusic,
+                    icon: const Icon(Icons.audio_file),
+                    label: const Text('Musikdatei hinzufügen'),
+                  )
+                else
                 Row(children: [
                   Expanded(
                     child: TextField(
@@ -307,7 +344,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     },
                   ),
                 ),
-              ]),
+              ])),
               _section(Icons.slow_motion_video, 'Zeitlupe bei Fragen', [
                 const Text(
                     'Sobald eine Frage erscheint, läuft das Spiel langsamer, damit du in Ruhe lesen kannst. '

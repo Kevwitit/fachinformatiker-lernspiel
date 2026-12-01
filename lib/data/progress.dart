@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:math';
+import 'dart:typed_data';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -12,11 +13,16 @@ import 'quests.dart';
 /// Ein Eintrag in „Meine Musik“.
 class MusicEntry {
   MusicEntry(this.type, this.value, this.title);
-  final String type; // 'file' oder 'yt'
-  final String value; // Dateipfad oder Link
+  final String type; // 'file', 'yt' oder 'web' (Browser, nur bis zum Neuladen)
+  final String value; // Dateipfad, Link oder Schlüssel in [webAudio]
   String title;
 
   bool get isYoutube => type == 'yt';
+  bool get isWeb => type == 'web';
+
+  /// Im Browser gibt es keine Dateipfade: Die Musikdateien liegen nur im
+  /// Arbeitsspeicher und sind nach dem Neuladen der Seite weg.
+  static final Map<String, Uint8List> webAudio = {};
 
   Map<String, dynamic> toJson() => {'type': type, 'value': value, 'title': title};
   static MusicEntry fromJson(Map<String, dynamic> j) =>
@@ -320,6 +326,8 @@ class Progress {
       try {
         return (jsonDecode(raw) as List<dynamic>)
             .map((e) => MusicEntry.fromJson(e as Map<String, dynamic>))
+            // Browser-Dateien von vor dem Neuladen gibt es nicht mehr
+            .where((e) => !e.isWeb || MusicEntry.webAudio.containsKey(e.value))
             .toList();
       } catch (_) {}
     }

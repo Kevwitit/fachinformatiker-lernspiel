@@ -138,7 +138,7 @@ class Sound {
   }
 
   Future<void> refresh() async {
-    _currentTrack = null;
+    // Kein Neustart der laufenden Spielmusik, nur wenn sich wirklich etwas ändert
     await _applyMusic();
     changed.value++;
   }
@@ -226,18 +226,43 @@ class Sound {
           _playingYoutube = false;
           await YoutubePlayer.instance.stop();
         }
-        if (!File(e.value).existsSync()) {
-          status.value = 'Datei nicht gefunden: ${e.title}';
-          _next(error: true);
-          return;
+        final Source src;
+        if (e.isWeb) {
+          final bytes = MusicEntry.webAudio[e.value];
+          if (bytes == null) {
+            status.value = 'Datei nicht mehr da: ${e.title} (Seite neu geladen?)';
+            _next(error: true);
+            return;
+          }
+          src = BytesSource(bytes, mimeType: _mimeOf(e.title));
+        } else {
+          if (!File(e.value).existsSync()) {
+            status.value = 'Datei nicht gefunden: ${e.title}';
+            _next(error: true);
+            return;
+          }
+          src = DeviceFileSource(e.value);
         }
         await m.setReleaseMode(ReleaseMode.stop);
         await m.setVolume(_progress.musicVolume);
-        await m.play(DeviceFileSource(e.value));
+        await m.play(src);
       }
     } catch (err) {
       debugPrint('Musikfehler: $err');
     }
+  }
+
+  static String _mimeOf(String name) {
+    final ext = name.toLowerCase().split('.').last;
+    return switch (ext) {
+      'mp3' => 'audio/mpeg',
+      'wav' => 'audio/wav',
+      'm4a' => 'audio/mp4',
+      'aac' => 'audio/aac',
+      'flac' => 'audio/flac',
+      'ogg' => 'audio/ogg',
+      _ => 'audio/mpeg',
+    };
   }
 
   Future<void> _setTitle(String value, String title) async {
@@ -282,7 +307,7 @@ class Sound {
         await _stopLibraryPlayback();
         return;
       }
-      if (hasFileSystem && _progress.musicSource == 'library' && _progress.library.isNotEmpty) {
+      if (_progress.musicSource == 'library' && _progress.library.isNotEmpty) {
         // Meine Musik läuft durch, egal ob Menü oder Spiel.
         if (playingIndex.value != null) return;
         await _startEntry(0);
