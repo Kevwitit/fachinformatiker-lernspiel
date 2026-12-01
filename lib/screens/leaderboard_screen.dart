@@ -82,7 +82,7 @@ Future<bool> askPlayerName(BuildContext context, {bool firstStart = false}) asyn
   return ok ?? false;
 }
 
-/// Live-Rangliste: lädt alle 8 Sekunden neu, solange sie offen ist.
+/// Live-Rangliste: lädt alle 10 Sekunden neu, solange sie offen ist.
 class LeaderboardScreen extends StatefulWidget {
   const LeaderboardScreen({super.key});
 
@@ -102,7 +102,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
   void initState() {
     super.initState();
     _load();
-    _timer = Timer.periodic(const Duration(seconds: 8), (_) => _load());
+    _timer = Timer.periodic(const Duration(seconds: 10), (_) => _load());
     // Anzeige „vor x s aktualisiert“ weiterzählen
     _clock = Timer.periodic(const Duration(seconds: 1), (_) {
       if (mounted) setState(() {});
@@ -205,13 +205,19 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
               ),
             if (b != null)
               for (final e in b.top) _row(e),
-            if (b?.me != null && !b!.top.any((e) => e.me)) ...[
+            if (b != null && b.me == null && _lb.lastMe != null && _lb.lastMe!.rank > 100) ...[
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 6),
                 child: Center(child: Text('…', style: TextStyle(color: Colors.white38))),
               ),
-              _row(b.me!),
+              _row(_lb.lastMe!),
             ],
+            const SizedBox(height: 16),
+            const Text(
+              'Fair Play: Jeder Lauf braucht ein Ticket vom Server, und die Punkte müssen zur echten Laufzeit passen. '
+              'Gefälschte Ergebnisse werden abgelehnt.',
+              style: TextStyle(color: Colors.white38, fontSize: 12),
+            ),
           ]),
         ),
       ),

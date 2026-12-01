@@ -27,9 +27,19 @@ jobs:
       - run: flutter pub get
       - run: flutter test
 
+  # Sicherheitstests der Rangliste (Angriffe auf die Netlify Functions)
+  server:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: bash tool/rangliste_test/run.sh
+
   # Web-Version bauen und als Branch "netlify-web" ablegen (wird von dort auf Netlify veröffentlicht)
   web:
-    needs: test
+    needs: [test, server]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

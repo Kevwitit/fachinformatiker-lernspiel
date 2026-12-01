@@ -22,7 +22,7 @@ Ein **Konto** (im Spiel oben rechts) speichert deinen Spielstand online. Mit der
 
 ## Neu in Version 2.4
 
-- **Rangliste (live):** Beim ersten Start fragt das Spiel nach einem Spitznamen. Nach jedem Lauf in AP1, AP2, Gemischt oder Rechnen wird der beste Punktestand eingetragen, egal ob im Browser, unter Windows, Mac, Linux oder Android. Die Rangliste aktualisiert sich alle 8 Sekunden (`netlify/functions/leaderboard.mts`). Gespeichert werden nur Spitzname, Punkte und eine zufällige Spieler-ID, keine E-Mail und kein echter Name.
+- **Rangliste (live):** Beim ersten Start fragt das Spiel nach einem Spitznamen. Nach jedem Lauf in AP1, AP2, Gemischt oder Rechnen wird der beste Punktestand eingetragen, egal ob im Browser, unter Windows, Mac, Linux oder Android. Die Rangliste aktualisiert sich alle 10 Sekunden. Gegen gefälschte Punkte sichern Einmal-Tickets, Plausibilitätsprüfung und Rate-Limits ab, siehe [SECURITY.md](SECURITY.md). Gespeichert werden nur Spitzname, Punkte und eine zufällige Spieler-ID, keine E-Mail und kein echter Name.
 - **Rechentraining:** Unendlich viele Rechenaufgaben wie in der AP1 (Subnetting, Netz- und Broadcastadresse, Binär/Hex, Übertragungszeit, Speicherbedarf, KiB/MiB, RAID, Netto/Brutto). Die Falschantworten sind typische Rechenfehler (`lib/data/calc_questions.dart`).
 - **Prüfungsreife:** Zeigt pro Thema, wie viel du schon gemeistert hast, und startet auf Knopfdruck einen Lauf mit deinen drei schwächsten Themen.
 - **Fairere Fragen:** Bei vielen Fragen war die richtige Antwort deutlich länger als die falschen und damit leicht zu erraten. 150 Fragen haben neue, gleich lange Falschantworten bekommen, ein Test prüft das jetzt automatisch.
@@ -119,7 +119,9 @@ lib/
 │   └── sky.dart             # Himmel und Hintergrund
 └── screens/                 # Menü, Spiel + HUD, Katalog, Lernkarten, Shop, Konto, Einstellungen
 netlify/functions/save.mts   # Spielstand speichern (Netlify Blobs)
-netlify/functions/leaderboard.mts  # Rangliste (Netlify Blobs)
+netlify/functions/rangliste-*.mts  # Rangliste: Liste, Lauf-Ticket, Eintrag
+netlify/lib/rangliste.mts    # Prüfungen gegen Betrug, Sperrliste
+tool/rangliste_test/         # Angriffs-Tests für die Rangliste
 test/                        # Spiellogik, Fragenkatalog, Rechenaufgaben, Rangliste
 tool/                        # Fragen-Import, Linux-Build, Windows-Installer
 windows/runner/              # Vollbild-Kanal "lernspiel/window"

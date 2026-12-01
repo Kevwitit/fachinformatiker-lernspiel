@@ -90,6 +90,8 @@ class _GameScreenState extends State<GameScreen>
       slowmo: p.slowmo,
     );
     _reviewDone = false;
+    // Einmal-Ticket für die Rangliste holen (Server merkt sich die Startzeit)
+    Leaderboard.instance.startRun(widget.modeKey);
   }
 
   bool _reviewDone = false;
@@ -132,7 +134,16 @@ class _GameScreenState extends State<GameScreen>
     }
     final rec = await p.submitScore(widget.modeKey, game.score);
     // Gemeinsame Rangliste (läuft im Hintergrund, Ergebnis erscheint im Endbildschirm)
-    Leaderboard.instance.submit(game.score, widget.modeKey);
+    Leaderboard.instance.submit(
+      game.score,
+      widget.modeKey,
+      LbRunData(
+        distance: game.distance.floor(),
+        correct: game.correctCount,
+        wrong: game.wrongCount,
+        coins: game.coins,
+      ),
+    );
     await p.addCoins(game.coins);
     final levelBefore = p.level;
     final levels = await p.addXp(stats.xp);

@@ -83,27 +83,34 @@ void main() {
   });
 
   test('Spitznamen werden geprüft', () {
-    expect(Leaderboard.validate('Kev'), isNull);
+    expect(Leaderboard.validate('Max'), isNull);
     expect(Leaderboard.validate('Ömer Ç.'), isNull);
     expect(Leaderboard.validate('A'), isNotNull);
     expect(Leaderboard.validate('a' * 17), isNotNull);
     expect(Leaderboard.validate('<script>'), isNotNull);
-    expect(Leaderboard.validate('kev@mail.de'), isNotNull);
+    expect(Leaderboard.validate('name@mail.de'), isNotNull);
   });
 
-  test('Ranglisten-Antwort wird gelesen', () {
+  test('Ranglisten-Antwort wird gelesen und eigener Eintrag erkannt', () {
+    final id = 'a' * 32;
+    final myTag = Leaderboard.tagOf(id);
+    expect(myTag.length, 12);
     final body = jsonEncode({
       'total': 2,
       'top': [
-        {'rank': 1, 'name': 'Lena', 'score': 3400, 'mode': 'mix', 'ts': 1, 'me': false},
-        {'rank': 2, 'name': 'Kev', 'score': 1200, 'mode': 'ap1', 'ts': 2, 'me': true},
+        {'rank': 1, 'name': 'Lena', 'score': 3400, 'mode': 'mix', 'ts': 1, 'tag': 'ffffffffffff'},
+        {'rank': 2, 'name': 'TurboByte', 'score': 1200, 'mode': 'ap1', 'ts': 2, 'tag': myTag},
       ],
-      'me': {'rank': 2, 'name': 'Kev', 'score': 1200, 'mode': 'ap1', 'ts': 2, 'me': true},
     });
-    final e = (jsonDecode(body)['top'] as List<dynamic>)
-        .map((x) => LbEntry.fromJson(x as Map<String, dynamic>))
-        .toList();
-    expect(e.first.name, 'Lena');
-    expect(e.last.me, isTrue);
+    final b = Leaderboard.parse(body, myTag);
+    expect(b.top.first.name, 'Lena');
+    expect(b.top.first.me, isFalse);
+    expect(b.me?.name, 'TurboByte');
+    expect(b.me?.rank, 2);
+  });
+
+  test('Laufdaten werden vollständig übertragen', () {
+    const run = LbRunData(distance: 2500, correct: 10, wrong: 2, coins: 60);
+    expect(run.toJson(), {'distance': 2500, 'correct': 10, 'wrong': 2, 'coins': 60});
   });
 }
